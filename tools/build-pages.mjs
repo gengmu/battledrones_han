@@ -9,7 +9,12 @@ import { createVersionArchive, restoreVersionArchive } from "./pages-archive.mjs
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const output = join(root, "_site");
-const base = "/battledrones/";
+const [owner, repository] = (process.env.GITHUB_REPOSITORY ?? "").split("/");
+const base = owner && repository
+  ? repository.toLowerCase() === `${owner.toLowerCase()}.github.io`
+    ? "/"
+    : `/${repository}/`
+  : "/battledrones/";
 // An empty override forces historical versions to rebuild from source.
 const cacheURL = process.env.PAGES_CACHE_URL ?? "https://simonw.github.io/battledrones/";
 const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
