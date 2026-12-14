@@ -54,7 +54,7 @@ function setupPageZoomRescue(): void {
   if (!vv) return;
   const btn = document.createElement("button");
   btn.id = "unzoom";
-  btn.textContent = "⤺ Zoom back out";
+  btn.textContent = "⤺ 缩回";
   btn.hidden = true;
   document.body.appendChild(btn);
 
@@ -162,7 +162,7 @@ async function startGame(feed?: MatchFeed): Promise<void> {
   const def = mapById(gameMode.mapId);
   // (Uncharted: not even the name gives the map away)
   const where = unchartedMatch() ? "uncharted territory" : def.id === gameMode.mapId ? def.name : "battlefield";
-  loading.innerHTML = `<div class="loadbox"><p>Deploying to ${where}…</p><div class="loadtrack"><div id="loadbar"></div></div></div>`;
+  loading.innerHTML = `<div class="loadbox"><p>正在部署至 ${where}…</p><div class="loadtrack"><div id="loadbar"></div></div></div>`;
   hud.appendChild(loading);
   const bar = loading.querySelector<HTMLElement>("#loadbar");
   // the painted terrain is draped over the 3D landscape; a failed chunk falls back to flat colours
@@ -293,9 +293,9 @@ function showMenu(linkedMap?: string | null): void {
   const diffs = Object.keys(DIFFICULTY) as Difficulty[];
   menu.innerHTML = `
     <div class="keyart"></div>
-    <button class="round menu-mute" id="menu-mute" title="Mute all">🔊</button>
+    <button class="round menu-mute" id="menu-mute" title="全部静音">🔊</button>
     <div class="menu-inner">
-      <h1 class="logo">BATTLE<br/><span>DRONES</span></h1>
+      <h1 class="logo">战斗<br/><span>无人机</span></h1>
       <div class="menu-side" id="menuside">
         <button class="rankbadge" id="rankbadge"></button>
         <div class="dailyop" id="dailyop"></div>
@@ -303,9 +303,9 @@ function showMenu(linkedMap?: string | null): void {
       </div>
       <p class="sub" id="sub"></p>
       <div class="seg modes" id="gmode">
-        <button data-m="skirmish">⚔ Skirmish</button>
-        <button data-m="survival">🛡 Last Stand</button>
-        <button data-m="ops">🎖 Ops</button>
+        <button data-m="skirmish">⚔ 遭遇战</button>
+        <button data-m="survival">🛡 最后防线</button>
+        <button data-m="ops">🎖 作战行动</button>
       </div>
       <p class="lsbest" id="lsbest" hidden></p>
       <p class="lsbest opsum" id="opsum" hidden></p>
@@ -330,26 +330,26 @@ function showMenu(linkedMap?: string | null): void {
           <span class="mb"></span>
           <span class="mbest" hidden></span>
           <span class="mstars" hidden></span>
-          <span class="mrnd">🎲 Random</span>
+          <span class="mrnd">🎲 随机</span>
         </button>
       </div>
       <div class="rndpanel" id="rndpanel" hidden>
         <div class="seg rndbiome" id="rndbiome">
-          <button data-b="" title="Rerolls pick any biome">🎲 Any</button>
+          <button data-b="" title="随机选择任意地形">🎲 任意</button>
           ${BIOMES.map((b) => `<button data-b="${b}" title="${cap(b)}">${BIOME_ICON[b]}<span> ${cap(b)}</span></button>`).join("")}
         </div>
         <div class="rndrow">
           <label class="rndseed" title="Seed: type or paste a code to grow that map">#<input id="rndseed" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" /></label>
-          <button class="cta alt" id="rndroll">🎲 Reroll</button>
-          <button class="cta alt" id="rndcopy">🔗 Copy link</button>
+          <button class="cta alt" id="rndroll">🎲 重抽</button>
+          <button class="cta alt" id="rndcopy">🔗 复制链接</button>
         </div>
-        <p class="rndhint"><b>Before you play</b> <span id="rndhint"></span></p>
+        <p class="rndhint"><b>开始游戏前</b> <span id="rndhint"></span></p>
         <div class="rndrow">
-          <div class="seg rndview" id="rndview" role="radiogroup" aria-label="Before you play">
-            <button data-u="0" role="radio" title="See the whole map before the match">👁️ Preview</button>
-            <button data-u="1" role="radio" title="The map stays black until you scout it">🌫️ Uncharted</button>
+          <div class="seg rndview" id="rndview" role="radiogroup" aria-label="开始游戏前">
+            <button data-u="0" role="radio" title="对战开始前查看完整地图">👁️ 预览</button>
+            <button data-u="1" role="radio" title="地图保持黑屏，直到侦察">🌫️ 未知区域</button>
           </div>
-          <button class="cta alt" id="rndfull">🔍 View<span class="wide"> full</span> map</button>
+          <button class="cta alt" id="rndfull">🔍 查看<span class="wide">完整</span>地图</button>
         </div>
         <div class="rndrecent" id="rndrecent"></div>
       </div>
@@ -358,15 +358,15 @@ function showMenu(linkedMap?: string | null): void {
         ${diffs.map((d) => `<button data-d="${d}">${DIFFICULTY[d].label}</button>`).join("")}
       </div>
       <button class="mutbtn main"></button>
-      <button class="cta big" id="play">▶ Play</button>
+      <button class="cta big" id="play">▶ 开始游戏</button>
       <div class="row" id="duelrow" hidden>
-        <button class="cta alt" id="play-online" disabled>🌐 Duel a friend online</button>
-        <button class="cta alt" id="play-duel" disabled hidden>🔊 Duel a friend (sound)</button>
+        <button class="cta alt" id="play-online" disabled>🌐 在线与好友对决</button>
+        <button class="cta alt" id="play-duel" disabled hidden>🔊 声音联机对决</button>
       </div>
       <div class="row">
-        <button class="cta alt" id="play-spectate">🤖 Watch AI vs AI</button>
-        <button class="cta alt" id="play-replay">🎬 Watch a replay</button>
-        <button class="cta alt" id="howto">? How to play</button>
+        <button class="cta alt" id="play-spectate">🤖 观看 AI 对战</button>
+        <button class="cta alt" id="play-replay">🎬 查看战斗回放</button>
+        <button class="cta alt" id="howto">? 游戏说明</button>
       </div>
       <div class="help" id="helpbox" hidden>${HELP_HTML}</div>
       <p class="credits">Art generated with OpenAI gpt-image-2.5 · sound synthesised live</p>

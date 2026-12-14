@@ -265,11 +265,11 @@ export function headline(o: { winner: Faction | "draw" | null; pov: Faction; spe
   cls: "win" | "lose" | "draw";
   note: string | null;
 } {
-  if (o.winner === null) return { title: "NO RESULT", cls: "draw", note: null };
-  if (o.winner === "draw") return { title: "DRAW", cls: "draw", note: o.love ? "💘 They fell in love" : null };
+  if (o.winner === null) return { title: "无结果", cls: "draw", note: null };
+  if (o.winner === "draw") return { title: "平局", cls: "draw", note: o.love ? "💘 它们坠入爱河" : null };
   if (o.spectator) return { title: `${SIDE_NAME[o.winner].toUpperCase()} WINS`, cls: o.winner === "blue" ? "win" : "lose", note: null };
   const won = o.winner === o.pov;
-  return { title: won ? "VICTORY" : "DEFEAT", cls: won ? "win" : "lose", note: null };
+  return { title: won ? "胜利" : "失败", cls: won ? "win" : "lose", note: null };
 }
 
 function headHtml(ctx: ReportContext): string {

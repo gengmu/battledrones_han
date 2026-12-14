@@ -50,7 +50,7 @@ export interface OpenerDef {
 export const OPENERS: Record<OpenerId, OpenerDef> = {
   blitz: {
     id: "blitz",
-    name: "Blitz",
+    name: "闪击",
     tagline: "Strike first. Raid their harvesters before they're ready.",
     rollout: "3 Stingers ready. Hit their harvesters!",
     building: "fab-plant",
@@ -61,7 +61,7 @@ export const OPENERS: Record<OpenerId, OpenerDef> = {
   },
   industry: {
     id: "industry",
-    name: "Industry",
+    name: "工业",
     tagline: "Out-mine them now, out-build them later.",
     rollout: "3 harvesters mining. Out-build them.",
     building: "fab-plant",
@@ -71,7 +71,7 @@ export const OPENERS: Record<OpenerId, OpenerDef> = {
   },
   airwing: {
     id: "airwing",
-    name: "Air Wing",
+    name: "空中联队",
     tagline: "Own the skies. Wasps hunt tanks and harvesters.",
     rollout: "3 Wasps ready. Beware their Flak.",
     building: "airpad",

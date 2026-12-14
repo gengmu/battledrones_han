@@ -143,41 +143,41 @@ export const NO_VEHICLES: UnitKind[] = [
 export const MUTATORS: Record<MutatorId, MutatorDef> = {
   blitz: {
     id: "blitz",
-    name: "Blitz",
+    name: "闪击",
     icon: "⚡",
-    desc: "Both sides start with 3,000 scrap",
+    desc: "双方初始各获得 3,000 库存废铁",
     apply: (r) => (r.startScrap = 3000)
   },
   goldrush: {
     id: "goldrush",
-    name: "Gold Rush",
+    name: "淘金热",
     icon: "💰",
-    desc: "Harvesting and HQ income ×1.5",
+    desc: "采集与指挥部收入 ×1.5",
     apply: (r) => (r.incomeMult *= 1.5)
   },
   glass: {
     id: "glass",
-    name: "Glass Cannons",
+    name: "玻璃大炮",
     icon: "💥",
-    desc: "Every weapon deals double damage",
+    desc: "所有武器造成双倍伤害",
     apply: (r) => (r.dmgMult *= 2)
   },
   rapidfab: {
     id: "rapidfab",
-    name: "Rapid Fab",
+    name: "快速制造",
     icon: "🔧",
-    desc: "Units and buildings build in half the time",
+    desc: "单位和建筑的建造时间减半",
     apply: (r) => (r.buildSpeed *= 2)
   },
   airwar: {
     id: "airwar",
-    name: "Air War",
+    name: "空战",
     icon: "✈️",
     // SAM sites go too: measured, aircraft-only armies never crack a SAM line (every
     // AI-vs-AI Air War drew at 25:00); turrets and the HQ gun still shoot back.
     // Infantry and their Assembly Bay are ground combat too (the starting squad stays home,
     // so no Condor either: NO_GROUND_COMBAT)
-    desc: "No ground combat units, Condors, Fab Plants, Assembly Bays or SAM sites: dogfights decide it",
+    desc: "禁止地面战斗单位、运输机、车辆工厂、组装厂和防空阵地：以空战定胜负",
     bansUnits: NO_GROUND_COMBAT,
     // (and no Goliath, which Nomads, Robot Love and Goliath Armada are about)
     conflicts: ["infantrywar", "airborne", "nomads", "robotlove", "armada"],
@@ -189,11 +189,11 @@ export const MUTATORS: Record<MutatorId, MutatorDef> = {
   },
   infantrywar: {
     id: "infantrywar",
-    name: "Infantry War",
+    name: "步兵战",
     icon: "🤖",
     // the Airpad stays for Condors, Scouts and Menders; Turrets and SAM sites stay too
     // (Rocket Squads crack them, and SAMs are the answer to Condor drops)
-    desc: "Robot infantry only: no combat vehicles, combat aircraft or Fab Plants",
+    desc: "仅限机器人步兵：禁止战斗载具、战斗飞机和车辆工厂",
     bansUnits: NO_VEHICLES,
     bansBuildings: ["fab-plant"],
     conflicts: ["airwar", "nomads", "robotlove", "armada"],
@@ -204,10 +204,10 @@ export const MUTATORS: Record<MutatorId, MutatorDef> = {
   },
   airborne: {
     id: "airborne",
-    name: "Airborne",
+    name: "空降",
     icon: "🪂",
     // the classic start already has the Trooper Squad: this adds the other two and a ride
-    desc: "Both sides start with a Condor dropship and one of each infantry squad",
+    desc: "双方初始各获得一架神鹰运输机和每种步兵小队各一支",
     // (Goliath Armada starts with nothing but its Goliaths and their Condors)
     conflicts: ["airwar", "armada"],
     apply: (r) => {
@@ -216,41 +216,41 @@ export const MUTATORS: Record<MutatorId, MutatorDef> = {
   },
   veterans: {
     id: "veterans",
-    name: "Veterans",
+    name: "老兵",
     icon: "🎖️",
-    desc: "Combat units roll out at rank 1 (+15% damage)",
+    desc: "战斗单位以一级军衔出厂（伤害提升 15%）",
     apply: (r) => (r.startRank = Math.max(r.startRank, 1))
   },
   clearskies: {
     id: "clearskies",
-    name: "Clear Skies",
+    name: "晴空",
     icon: "☀️",
-    desc: "No fog of war: both sides see everything",
+    desc: "无战争迷雾：双方可看见全图",
     apply: (r) => (r.fogOff = true)
   },
   nomads: {
     id: "nomads",
-    name: "Nomads",
+    name: "游牧",
     icon: "🦿",
     // the base walks: anchored, it takes scrap, builds Harvesters and squads, and buildings go up round it
-    desc: "Each side starts with a Goliath instead of a base",
+    desc: "每方以巨像机甲取代指挥部开局",
     conflicts: ["airwar", "infantrywar", "armada"],
     apply: (r) => (r.nomads = true)
   },
   robotlove: {
     id: "robotlove",
-    name: "Robot Love",
+    name: "机器人之爱",
     icon: "💘",
-    desc: "Two enemy Goliaths that meet fall in love, and the battle ends in a draw",
+    desc: "相遇的敌方巨像机甲会坠入爱河，战斗以平局结束",
     conflicts: ["airwar", "infantrywar"],
     apply: (r) => (r.robotLove = true)
   },
   armada: {
     id: "armada",
-    name: "Goliath Armada",
+    name: "巨像舰队",
     icon: "🚁",
     // no base at all: anchored, the Goliaths build Harvesters and squads, and buildings go up round them
-    desc: "Each side starts with four Goliaths in the air, two Condors carrying each, and nothing else",
+    desc: "每方初始拥有四台空中巨像，各由两架神鹰运输机吊运，无其他单位",
     // (Air War and Infantry War ban the Goliath; Nomads and Airborne start a side some other way)
     conflicts: ["airwar", "infantrywar", "airborne", "nomads"],
     apply: (r) => (r.armada = true)

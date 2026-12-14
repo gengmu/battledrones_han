@@ -15,7 +15,7 @@ document.getElementById("units")!.innerHTML = GROUPS.map(
 
 // the damage table: every damage type against every armour class, straight from DAMAGE_VS
 const ARMOR_NAME: Record<ArmorClass, string> = {
-  light: "Light", medium: "Medium", heavy: "Heavy", structure: "Buildings", infantry: "Infantry"
+  light: "轻型", medium: "中型", heavy: "重型", structure: "建筑", infantry: "步兵"
 };
 const armors = Object.keys(ARMOR_NAME) as ArmorClass[];
 const users = (t: DamageType): string =>

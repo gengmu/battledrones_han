@@ -96,14 +96,14 @@ export const FEATURES: Record<UnitKind, string[]> = {
 };
 
 export const GROUPS: { title: string; kinds: UnitKind[] }[] = [
-  { title: "Built at the HQ", kinds: ["harvester"] },
-  { title: "Fab Plant — ground vehicles", kinds: ["stinger", "flak-crawler", "mortar", "mastodon", "lancer"] },
-  { title: "Assembly Bay — robot infantry", kinds: ["trooper", "rocket-squad", "sniper"] },
-  { title: "Airpad — flying drones", kinds: ["scout", "wasp", "raptor", "hornet", "mender", "condor"] },
-  { title: "Gantry — Goliath", kinds: ["goliath"] }
+  { title: "指挥部建造", kinds: ["harvester"] },
+  { title: "车辆工厂 — 地面载具", kinds: ["stinger", "flak-crawler", "mortar", "mastodon", "lancer"] },
+  { title: "组装厂 — 机器人步兵", kinds: ["trooper", "rocket-squad", "sniper"] },
+  { title: "航空台 — 飞行无人机", kinds: ["scout", "wasp", "raptor", "hornet", "mender", "condor"] },
+  { title: "巨像组装架 — 巨像机甲", kinds: ["goliath"] }
 ];
 
-const BUILT_AT: Record<string, string> = { hq: "HQ", "fab-plant": "Fab Plant", airpad: "Airpad", "assembly-bay": "Assembly Bay", gantry: "Gantry" };
+const BUILT_AT: Record<string, string> = { hq: "指挥部", "fab-plant": "车辆工厂", airpad: "航空台", "assembly-bay": "组装厂", gantry: "巨像组装架" };
 const TARGETS = { ground: "Ground", air: "Air", both: "Ground + air", none: "Unarmed" };
 
 type Threat = UnitKind | "turret" | "sam-site";
@@ -169,17 +169,17 @@ export function card(kind: UnitKind, { portrait = true, id = true } = {}): strin
   const beats = (COUNTERS[kind] ?? []) as Threat[];
   const fears = counteredBy(kind);
   const tags = [
-    `<span class="tag">${u.hover ? "Hover" : u.squad ? "Infantry" : u.domain === "air" ? "Air" : "Ground"}</span>`,
-    `<span class="tag">${u.armor === "infantry" ? `squad of ${u.squad}` : `${u.armor} armour`}</span>`,
-    u.capacity ? `<span class="tag">Carries ${u.capacity} squads</span>` : "",
+    `<span class="tag">${u.hover ? "悬浮" : u.squad ? "步兵" : u.domain === "air" ? "空中" : "地面"}</span>`,
+    `<span class="tag">${u.armor === "infantry" ? `${u.squad} 人小队` : `${u.armor} 装甲`}</span>`,
+    u.capacity ? `<span class="tag">可运载 ${u.capacity} 个小队</span>` : "",
     `<span class="tag">${BUILT_AT[u.builtAt]}</span>`,
-    u.requires ? `<span class="tag tech">⚗ Needs Tech Lab</span>` : ""
+    u.requires ? `<span class="tag tech">⚗ 需要科技实验室</span>` : ""
   ].join("");
   const matchups =
     beats.length || fears.length
       ? `<div class="matchups">
-          <div class="beats"><h4>Strong against</h4>${beats.map(threatLink).join(", ") || "—"}</div>
-          <div class="fears"><h4>Weak against</h4>${fears.map(threatLink).join(", ") || "—"}</div>
+          <div class="beats"><h4>克制</h4>${beats.map(threatLink).join(", ") || "—"}</div>
+          <div class="fears"><h4>惧怕</h4>${fears.map(threatLink).join(", ") || "—"}</div>
         </div>`
       : "";
   return `<article${id ? ` id="${kind}"` : ""}>
@@ -192,14 +192,14 @@ export function card(kind: UnitKind, { portrait = true, id = true } = {}): strin
       </div>
     </div>
     <div class="stats">
-      ${stat(u.cost, "Scrap")}
+      ${stat(u.cost, "废铁")}
       ${stat(u.hp, "HP")}
-      ${stat(u.speed, "Speed")}
-      ${stat(u.sight, "Sight")}
-      ${stat(u.dps || (u.heal ? `+${u.heal}` : "—"), u.heal ? "Heal/s" : "DPS")}
-      ${stat(u.range || "—", "Range")}
-      ${stat(TARGETS[u.targets], "Hits")}
-      ${stat(`${u.buildTime}s`, "Build")}
+      ${stat(u.speed, "速度")}
+      ${stat(u.sight, "视野")}
+      ${stat(u.dps || (u.heal ? `+${u.heal}` : "—"), u.heal ? "修复/秒" : "伤害/秒")}
+      ${stat(u.range || "—", "射程")}
+      ${stat(TARGETS[u.targets], "攻击")}
+      ${stat(`${u.buildTime}s`, "建造")}
     </div>
     <div class="weapon">${weaponLine(kind)}</div>
     <ul class="features">${FEATURES[kind].map((f) => `<li>${f}</li>`).join("")}</ul>

@@ -107,7 +107,7 @@ export const STRATEGIES: Record<StrategyName, Strategy> = {
   /** Steady macro: factory, airpad, tech, then an Assembly Bay; standard timing, the odd Condor drop. */
   balanced: {
     name: "balanced",
-    label: "Balanced",
+    label: "均衡",
     buildOrder: ["fab-plant", "airpad", "turret", "tech-lab", "assembly-bay", "depot", "turret", "radar"],
     harvesters: 4,
     assaultValue: 1700,
@@ -123,7 +123,7 @@ export const STRATEGIES: Record<StrategyName, Strategy> = {
    */
   rush: {
     name: "rush",
-    label: "Rush",
+    label: "突袭",
     buildOrder: ["fab-plant", "assembly-bay", "turret", "airpad", "fab-plant", "tech-lab"],
     harvesters: 5,
     assaultValue: 1400,
@@ -134,7 +134,7 @@ export const STRATEGIES: Record<StrategyName, Strategy> = {
   /** Airpad first: relentless wasp raids, bombers later; Rocket Squads when Mastodons show up. */
   airswarm: {
     name: "airswarm",
-    label: "Air Swarm",
+    label: "空中蜂群",
     buildOrder: ["airpad", "fab-plant", "turret", "tech-lab", "depot", "airpad"],
     harvesters: 4,
     assaultValue: 1700,
@@ -150,7 +150,7 @@ export const STRATEGIES: Record<StrategyName, Strategy> = {
    */
   boom: {
     name: "boom",
-    label: "Boom",
+    label: "发展",
     buildOrder: ["fab-plant", "turret", "tech-lab", "depot", "airpad", "turret", "radar", "sam-site"],
     harvesters: 4,
     assaultValue: 2000,
@@ -163,7 +163,7 @@ export const STRATEGIES: Record<StrategyName, Strategy> = {
    */
   skyforce: {
     name: "skyforce",
-    label: "Skyforce",
+    label: "制空部队",
     buildOrder: ["airpad", "turret", "tech-lab", "airpad", "fab-plant", "depot", "sam-site"],
     harvesters: 4,
     assaultValue: 2000,
@@ -179,7 +179,7 @@ export const STRATEGIES: Record<StrategyName, Strategy> = {
    */
   ironclad: {
     name: "ironclad",
-    label: "Ironclad",
+    label: "钢铁",
     buildOrder: ["fab-plant", "turret", "tech-lab", "assembly-bay", "airpad", "depot", "fab-plant", "sam-site"],
     harvesters: 4,
     assaultValue: 1400,
@@ -198,17 +198,17 @@ export const DIFFICULTY: Record<
   }
 > = {
   easy: {
-    label: "Easy", interval: 3.5, incomeMult: 0.75, extraHarvesters: -1, assaultMult: 1.35, harass: false,
+    label: "简单", interval: 3.5, incomeMult: 0.75, extraHarvesters: -1, assaultMult: 1.35, harass: false,
     // no Skyforce: its all-air wave at ~3:00 beat a scripted first-week player
     // 11 games in 15 on Easy (tools/beginner.ts); the other three lost 6 in 45
     pool: ["balanced", "rush", "airswarm"]
   },
   normal: {
-    label: "Normal", interval: 2, incomeMult: 1, extraHarvesters: 0, assaultMult: 1, harass: true,
+    label: "普通", interval: 2, incomeMult: 1, extraHarvesters: 0, assaultMult: 1, harass: true,
     pool: ["balanced", "rush", "airswarm", "boom", "skyforce", "ironclad"]
   },
   hard: {
-    label: "Hard", interval: 1.2, incomeMult: 1.3, extraHarvesters: 1, assaultMult: 0.9, harass: true,
+    label: "困难", interval: 1.2, incomeMult: 1.3, extraHarvesters: 1, assaultMult: 0.9, harass: true,
     pool: ["balanced", "airswarm", "boom", "ironclad"]
   }
 };

@@ -201,10 +201,10 @@ const LAND = [Terrain.Ground, Terrain.Rough, Terrain.Forest, Terrain.Rock];
 export const MAPS: MapDef[] = [
   {
     id: "proving-grounds",
-    name: "Proving Grounds",
+    name: "试炼场",
     biome: "temperate",
     size: 48,
-    blurb: "The classic: rock ridges, one contested field. Learn the ropes here.",
+    blurb: "经典地图：岩石山脊环绕一处争夺激烈的资源区，适合入门。",
     hq: [4, 40],
     seed: 5,
     uplinks: [[35.5, 35.5]], // the open corners either side of the ridge
@@ -215,10 +215,10 @@ export const MAPS: MapDef[] = [
   },
   {
     id: "riverlands",
-    name: "Riverlands",
+    name: "河川平原",
     biome: "temperate",
     size: 56,
-    blurb: "A wide river splits the valley. One bridge, two muddy fords.",
+    blurb: "宽阔河流切分山谷。拥有一座桥梁和两处浅滩。",
     hq: [4, 48],
     seed: 11,
     uplinks: [[28, 28], [45.5, 45.5]], // the bridge at the centre and the two fords
@@ -253,10 +253,10 @@ export const MAPS: MapDef[] = [
   },
   {
     id: "dune-sea",
-    name: "Dune Sea",
+    name: "沙丘之海",
     biome: "desert",
     size: 56,
-    blurb: "Open sands between towering mesas. Three lanes, rich wrecks.",
+    blurb: "高耸台地间是开阔沙地。三条通道，残骸资源丰富。",
     hq: [4, 48],
     seed: 23,
     uplinks: [[41.5, 41.5]], // out on the two open flanks (the oasis holds the centre)
@@ -288,10 +288,10 @@ export const MAPS: MapDef[] = [
   },
   {
     id: "frostbite",
-    name: "Frostbite",
+    name: "冰冻之地",
     biome: "arctic",
     size: 48,
-    blurb: "A frozen sea in the middle. Short, brutal and hover-friendly.",
+    blurb: "中央是冰封海域。战斗短促而激烈，悬浮单位可占优势。",
     hq: [4, 40],
     seed: 37,
     uplinks: [[35.5, 35.5]], // the two lanes around the frozen sea, by the lane crystals
@@ -321,10 +321,10 @@ export const MAPS: MapDef[] = [
   },
   {
     id: "ashlands",
-    name: "Ashlands",
+    name: "灰烬荒原",
     biome: "volcanic",
     size: 64,
-    blurb: "Lava rivers carve three plateaus. Bridges are choke points; air rules.",
+    blurb: "熔岩河流切开三座高台。桥梁是战略要冲，空中单位占据优势。",
     hq: [5, 55],
     seed: 53,
     uplinks: [[44.5, 44.5]], // the outer plateaus, past the bridges
@@ -358,10 +358,10 @@ export const MAPS: MapDef[] = [
   },
   {
     id: "compass-rose",
-    name: "Compass Rose",
+    name: "罗盘玫瑰",
     biome: "arctic",
     size: 72,
-    blurb: "Four players, one in each corner. Frozen streams split the quadrants: every side for itself.",
+    blurb: "四名玩家分别占据四角。冰封溪流分割战场，每方独立作战。",
     // blue's corner, bottom left; green's top left, red's top right, purple's bottom right (sides.ts)
     hq: [5, 64],
     players: 4,
@@ -411,10 +411,10 @@ export const MAPS: MapDef[] = [
   },
   {
     id: "archipelago",
-    name: "Archipelago",
+    name: "群岛",
     biome: "tropical",
     size: 108,
-    blurb: "Island Uplinks only troops can take: fly them in by Condor. Two bridges.",
+    blurb: "岛屿中继站只能由步兵占领：用神鹰运输机空投部队。共有两座桥梁。",
     hq: [14, 88],
     seed: 71,
     // island relays: infantry only, paid while crewed; the richer ones sit

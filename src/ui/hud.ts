@@ -135,13 +135,13 @@ type Tab = "build" | "ground" | "infantry" | "air";
 type DuelAsk = "resign" | "resign-leave" | "leave";
 
 /** The end screen's button that copies the match's battle record. */
-const COPY_REPLAY = "📋 Copy replay JSON";
+const COPY_REPLAY = "📋 复制战斗回放 JSON";
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: "build", label: "Base", icon: "🏗" },
-  { id: "ground", label: "Vehicles", icon: "⛓" },
-  { id: "infantry", label: "Infantry", icon: "🤖" },
-  { id: "air", label: "Aircraft", icon: "✈" }
+  { id: "build", label: "基地", icon: "🏗" },
+  { id: "ground", label: "载具", icon: "⛓" },
+  { id: "infantry", label: "步兵", icon: "🤖" },
+  { id: "air", label: "空军", icon: "✈" }
 ];
 
 const BUILDABLE: BuildingKind[] = ["fab-plant", "airpad", "assembly-bay", "tech-lab", "depot", "turret", "sam-site", "radar", "gantry"];

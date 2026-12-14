@@ -6,7 +6,7 @@
 import type { Faction } from "../sim/types";
 
 /** A side's name in a sentence ("Green takes an Uplink"). */
-export const SIDE_NAME: Readonly<Record<Faction, string>> = { blue: "Blue", red: "Red", green: "Green", purple: "Purple" };
+export const SIDE_NAME: Readonly<Record<Faction, string>> = { blue: "蓝方", red: "红方", green: "绿方", purple: "紫方" };
 
 /** A side's text colour on the HUD's dark panels. */
 export const SIDE_CSS: Readonly<Record<Faction, string>> = { blue: "#7ec1ff", red: "#ff8a7a", green: "#86eea0", purple: "#c9a2ff" };

@@ -27,16 +27,16 @@ export interface RankDef {
 }
 
 export const RANKS: RankDef[] = [
-  { name: "Cadet", xp: 0 },
-  { name: "Private", xp: 100 },
-  { name: "Corporal", xp: 300 },
-  { name: "Sergeant", xp: 600 },
-  { name: "Lieutenant", xp: 1000 },
-  { name: "Captain", xp: 1500 },
-  { name: "Major", xp: 2200 },
-  { name: "Colonel", xp: 3100 },
-  { name: "General", xp: 4300 },
-  { name: "Marshal", xp: 6000 }
+  { name: "学员", xp: 0 },
+  { name: "列兵", xp: 100 },
+  { name: "下士", xp: 300 },
+  { name: "中士", xp: 600 },
+  { name: "中尉", xp: 1000 },
+  { name: "上尉", xp: 1500 },
+  { name: "少校", xp: 2200 },
+  { name: "上校", xp: 3100 },
+  { name: "将军", xp: 4300 },
+  { name: "元帅", xp: 6000 }
 ];
 
 export interface RankInfo {
