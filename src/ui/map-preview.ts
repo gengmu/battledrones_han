@@ -213,24 +213,24 @@ export function openMapPreview(def: MapDef, hooks: MapPreviewHooks): () => void 
     <div class="mp-box">
       <div class="mp-head">
         <div class="mp-title"><h2 class="mp-name"></h2><p class="mp-meta"></p></div>
-        <button class="mp-x" data-a="close" title="Close (Esc)" aria-label="Close">✕</button>
+        <button class="mp-x" data-a="close" title="关闭（Esc）" aria-label="关闭">✕</button>
       </div>
       <div class="mp-view" title="Tap to zoom">
-        <div class="mp-stage"><div class="mp-wait"><i></i>Surveying…</div></div>
-        <span class="mp-zoom">🔍 Tap to zoom</span>
+        <div class="mp-stage"><div class="mp-wait"><i></i>正在勘测……</div></div>
+        <span class="mp-zoom">🔍 点击放大</span>
       </div>
       <div class="mp-side">
         <p class="mp-blurb"></p>
         <div class="mp-stats"></div>
         <div class="mp-legend">
-          <span><i class="k-hq b"></i>Your HQ</span>
-          <span><i class="k-hq r"></i>Enemy HQ</span>
-          <span><i class="k-up"></i>Uplink</span>
-          <span><i class="k-drop"></i>Supply drop</span>
+          <span><i class="k-hq b"></i>我方指挥部</span>
+          <span><i class="k-hq r"></i>敌方指挥部</span>
+          <span><i class="k-up"></i>通讯中继站</span>
+          <span><i class="k-drop"></i>补给空投</span>
         </div>
         <div class="mp-actions">
-          <button class="cta alt" data-a="close">✕ Close</button>
-          <button class="cta alt" data-a="reroll">🎲 Reroll</button>
+          <button class="cta alt" data-a="close">✕ 关闭</button>
+          <button class="cta alt" data-a="reroll">🎲 重新生成</button>
           <button class="cta" data-a="play"></button>
         </div>
       </div>

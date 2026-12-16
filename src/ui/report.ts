@@ -163,10 +163,10 @@ function chartHtml(ctx: ReportContext): string | null {
   return `
     <div class="aar-legend">
       ${sides.map((f) => `<span class="lk ${f}"><i></i>${label(f)}</span>`).join("\n      ")}
-      <span class="cap">Army strength</span>
+      <span class="cap">部队战力</span>
     </div>
     <svg class="aar-svg" viewBox="0 0 ${VB_W} ${VB_H}" role="img"
-      aria-label="Army strength over time for ${sides.length === 2 ? "both" : "every"} side${sides.length === 2 ? "s" : ""}, with ${ctx.moments.length} key moments marked">
+      aria-label="双方部队战力变化图，标记了 ${ctx.moments.length} 个关键时刻">
       <defs>
         <linearGradient id="aar-gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c9dff" stop-opacity="0.32"/><stop offset="1" stop-color="#4c9dff" stop-opacity="0"/></linearGradient>
         <linearGradient id="aar-gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a6a" stop-opacity="0.28"/><stop offset="1" stop-color="#ff7a6a" stop-opacity="0"/></linearGradient>
@@ -180,7 +180,7 @@ function chartHtml(ctx: ReportContext): string | null {
       ${marks}
     </svg>
     <div class="aar-axis"><span>0:00</span><span>${mid}</span><span>${fmtTime(T)}</span></div>
-    <p class="aar-readout">Tap or drag across the chart</p>`;
+    <p class="aar-readout">点击或拖动图表查看战况</p>`;
 }
 
 function mountChart(el: HTMLElement, ctx: ReportContext, select: (i: number | null) => void): void {
@@ -318,7 +318,7 @@ function momentsHtml(ctx: ReportContext): string | null {
 /** One unit card: icon, callsign, rank, kills, fate. */
 export function mvpCard(w: World, h: HeroRec, tag: string, cls: string): string {
   const name = callsignOf(w, h);
-  const fate = h.alive ? `<span class="fate alive">Survived</span>` : `<span class="fate fell">✝ Fell at ${fmtTime(h.diedAt ?? 0)}</span>`;
+  const fate = h.alive ? `<span class="fate alive">存活</span>` : `<span class="fate fell">✝ 阵亡于 ${fmtTime(h.diedAt ?? 0)}</span>`;
   return `<div class="mvp ${h.faction} ${cls}">
     <span class="mvp-tag">${tag}</span>
     <img src="${icon(h.kind, h.faction)}" alt="" draggable="false"/>
@@ -355,14 +355,14 @@ export function mvpRowHtml(w: World, mvp: Record<Faction, HeroRec | null>, pov: 
 const KNOWN_STATS = new Set(["unitsBuilt", "unitsLost", "unitsKilled", "buildingsLost", "buildingsKilled", "scrapHarvested", "scrapSalvaged"]);
 /** Friendly labels for stats other features may add to FactionStats. */
 const EXTRA_LABELS: Record<string, string> = {
-  scrapSalvaged: "Scrap salvaged",
-  salvaged: "Scrap salvaged",
-  salvage: "Salvage",
-  bounty: "Bounty earned",
-  bountyEarned: "Bounty earned",
-  calldowns: "Calldowns used",
-  calldownsUsed: "Calldowns used",
-  drops: "Supply drops taken",
+  scrapSalvaged: "回收废料",
+  salvaged: "回收废料",
+  salvage: "废料回收",
+  bounty: "获得赏金",
+  bountyEarned: "获得赏金",
+  calldowns: "使用指挥技能",
+  calldownsUsed: "使用指挥技能",
+  drops: "取得补给空投",
   dropsCaptured: "Supply drops taken",
   uplinkSeconds: "Uplink time (s)",
   aircraftKilled: "Aircraft downed",
@@ -411,32 +411,32 @@ function statsHtml(ctx: ReportContext): string {
     return `<tr><td>${label}</td><td>${A}</td><td>${B}</td></tr>`;
   };
   const rows = [
-    row("Units destroyed", st(p).unitsKilled, st(q).unitsKilled),
-    row("Buildings destroyed", st(p).buildingsKilled ?? 0, st(q).buildingsKilled ?? 0),
-    row("Units built", st(p).unitsBuilt, st(q).unitsBuilt),
-    row("Units lost", st(p).unitsLost, st(q).unitsLost),
-    row("Scrap harvested", st(p).scrapHarvested, st(q).scrapHarvested)
+    row("摧毁单位", st(p).unitsKilled, st(q).unitsKilled),
+    row("摧毁建筑", st(p).buildingsKilled ?? 0, st(q).buildingsKilled ?? 0),
+    row("生产单位", st(p).unitsBuilt, st(q).unitsBuilt),
+    row("损失单位", st(p).unitsLost, st(q).unitsLost),
+    row("采集废料", st(p).scrapHarvested, st(q).scrapHarvested)
   ];
   // Goliaths (only when someone fielded one: most matches never get that far)
   const gol = goliathsFielded(ctx.chronicle);
-  if (gol.blue + gol.red > 0) rows.splice(3, 0, row("Goliaths fielded", gol[p] ?? 0, gol[q] ?? 0));
+  if (gol.blue + gol.red > 0) rows.splice(3, 0, row("投入巨像机甲", gol[p] ?? 0, gol[q] ?? 0));
   // battlefield salvage and calldowns (not every mode has them: rows only when something happened)
   const salv = (f: Faction) => st(f).scrapSalvaged ?? 0;
-  if (salv(p) + salv(q) > 0) rows.push(row("Scrap salvaged", salv(p), salv(q)));
+  if (salv(p) + salv(q) > 0) rows.push(row("回收废料", salv(p), salv(q)));
   const calls = calldownCounts(ctx.world);
   if (calls.blue.total + calls.red.total > 0)
     rows.push(
-      `<tr title="${escapeHtml(`${calldownBreakdown(calls[p].by)} · ${calldownBreakdown(calls[q].by)}`)}"><td>Calldowns</td><td>${calls[p].total}</td><td>${calls[q].total}</td></tr>`
+      `<tr title="${escapeHtml(`${calldownBreakdown(calls[p].by)} · ${calldownBreakdown(calls[q].by)}`)}"><td>使用指挥技能</td><td>${calls[p].total}</td><td>${calls[q].total}</td></tr>`
     );
   // map objectives (skirmish only): Uplinks captured, crates claimed, scrap they paid
   const obj = ctx.world.objectives;
   if (obj && obj.uplinks.length > 0) {
     const os = (f: Faction) => obj.stats[f];
-    rows.push(row("Uplinks captured", os(p).captures, os(q).captures));
-    rows.push(row("Crates claimed", os(p).crates, os(q).crates));
-    rows.push(row("Objective scrap", os(p).uplinkScrap + os(p).crateScrap, os(q).uplinkScrap + os(q).crateScrap));
+    rows.push(row("占领通讯中继站", os(p).captures, os(q).captures));
+    rows.push(row("取得补给箱", os(p).crates, os(q).crates));
+    rows.push(row("目标奖励废料", os(p).uplinkScrap + os(p).crateScrap, os(q).uplinkScrap + os(q).crateScrap));
   }
-  rows.push(row("Peak army", peakArmy(ctx.chronicle.samples, p), peakArmy(ctx.chronicle.samples, q)));
+  rows.push(row("最高部队战力", peakArmy(ctx.chronicle.samples, p), peakArmy(ctx.chronicle.samples, q)));
   const ex = extraStatRows(st("blue"), st("red"));
   for (const r of ex) rows.push(row(r.label, p === "blue" ? r.a : r.b, p === "blue" ? r.b : r.a));
   return `<table class="aar-stats">

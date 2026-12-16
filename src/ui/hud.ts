@@ -208,8 +208,8 @@ function weaponState(u: Unit, k: GoliathWeapon): "on" | "held" | "boot" | "off" 
 
 /** Compact labels for the narrow build buttons. */
 const SHORT: Partial<Record<UnitKind | BuildingKind, string>> = {
-  "fab-plant": "Fab", "tech-lab": "Tech", "sam-site": "SAM", "flak-crawler": "Flak", harvester: "Harvester",
-  "assembly-bay": "Bay", trooper: "Troopers", "rocket-squad": "Rockets", sniper: "Snipers"
+  "fab-plant": "工厂", "tech-lab": "科技", "sam-site": "防空", "flak-crawler": "防空车", harvester: "采集车",
+  "assembly-bay": "组装厂", trooper: "步兵", "rocket-squad": "火箭兵", sniper: "狙击兵"
 };
 
 const MINIMAP_PX = 256;
@@ -990,14 +990,14 @@ export function createHud(api: HudApi): Hud {
       : ops ? ops.pauseLine() : surv ? surv.pauseLine() : api.strategies ? "AI vs AI" : `vs ${api.enemy.strategy} AI · ${api.enemy.difficulty}`;
     pauseEl.innerHTML = `
       <div class="panel">
-        <h1>PAUSED</h1>
+        <h1>已暂停</h1>
         <p class="time">${line}</p>
         ${ops ? ops.pauseHtml() : ""}
         ${pauseRulesHtml(w)}
-        <button class="cta" id="p-resume">▶ Resume</button>
+        <button class="cta" id="p-resume">▶ 继续</button>
         <div id="p-sound"></div>
-        <button class="cta alt" id="p-help">How to play</button>
-        ${uncharted || duel ? "" : `<button class="cta alt" id="p-fog">${api.ctrl.showFog ? "Reveal map (debug)" : "Restore fog of war"}</button>`}
+        <button class="cta alt" id="p-help">如何开始游戏</button>
+        ${uncharted || duel ? "" : `<button class="cta alt" id="p-fog">${api.ctrl.showFog ? "揭示地图（调试）" : "恢复战争迷雾"}</button>`}
         ${duel ? `<div id="p-duel" class="p-duel"></div>` : `<button class="cta alt" id="p-quit">Quit to menu</button>`}
         <div id="p-helptext" class="help" hidden>${HELP_HTML}</div>
       </div>`;
@@ -1154,7 +1154,7 @@ export function createHud(api: HudApi): Hud {
       const setDown = lifts.some((g) => g.goliath!.lift!.phase === "carrying");
       const anchor = goliathChip(ctrl.goliathsSelected(), narrow);
       const unload = aboard > 0 || setDown;
-      chips.push({ id: "stop", label: narrow && (unload || anchor) ? "■" : "■ Stop", on: () => ctrl.stopSelected() });
+      chips.push({ id: "stop", label: narrow && (unload || anchor) ? "■" : "■ 停止", on: () => ctrl.stopSelected() });
       if (unload)
         chips.push({ id: "unload", label: aboard > 0 ? `⇣ Unload ${aboard}` : "⇣ Set down", cls: "unload", on: () => ctrl.unloadSelected() });
       if (anchor) chips.push(anchor);
@@ -1169,7 +1169,7 @@ export function createHud(api: HudApi): Hud {
       });
       if (marchers && (!narrow || (!unload && !anchor) || ctrl.forceMove))
         chips.push({
-          id: "move", label: narrow ? "➜ Move" : "➜ Move only", active: ctrl.forceMove,
+          id: "move", label: narrow ? "➜ 移动" : "➜ 仅移动", active: ctrl.forceMove,
           on: () => (ctrl.forceMove = !ctrl.forceMove)
         });
       chips.push({ id: "clear", label: "✕", on: () => ctrl.clearSelection() });
@@ -1189,9 +1189,9 @@ export function createHud(api: HudApi): Hud {
       // Last Stand: bring the next wave in early
       const call = surv?.chip();
       if (army)
-        chips.push({ id: "army", label: narrow && (showIdle || call) ? "⚔ Army" : "⚔ Select army", on: () => ctrl.selectArmy() });
+        chips.push({ id: "army", label: narrow && (showIdle || call) ? "⚔ 全军" : "⚔ 选择全军", on: () => ctrl.selectArmy() });
       if (showIdle)
-        chips.push({ id: "idle", label: `💤 Idle ${idle.length}`, cls: "idle", on: () => ctrl.selectUnits(ctrl.idleArmy()) });
+        chips.push({ id: "idle", label: `💤 待命 ${idle.length}`, cls: "idle", on: () => ctrl.selectUnits(ctrl.idleArmy()) });
       if (call) chips.push(call);
     }
     renderChips(chips);
@@ -1552,24 +1552,24 @@ function cargoHtml(c: Unit): string {
 }
 
 export const HELP_HTML = `
-  <h3>Goal</h3><p>Destroy the enemy HQ and every Goliath it has. Protect yours: while a Goliath stands you aren't beaten, even with your HQ gone.</p>
-  <h3>Openers</h3><p>Every skirmish starts with a pick: <b>Blitz</b> (Fab Plant + 3 Stingers), <b>Industry</b> (Fab Plant, a third harvester, +200 scrap) or <b>Air Wing</b> (Airpad + 3 Wasps). The enemy picks one too.</p>
-  <h3>Commander powers</h3><p>The ⚡ meter on the right fills slowly, and faster when you lose units. Spend it on <b>Barrage</b> (3 shells), <b>EMP</b> (freezes enemies for 4 s) or <b>Drop Pod</b> (3 units land where you can see): tap the button, then the map. At 6:00 the <b>Sky Hammer</b> comes online for both sides, an orbital strike every ${POWERS.hammer.cooldown / 60} minutes. Every strike shows a warning circle first: red ones are the enemy's, so move out!</p>
-  <h3>Objectives</h3><p>📡 <b>Uplinks</b> sit in the contested middle of every map: park units in the ring to fill its bar (aircraft count half, harvesters not at all; with both sides inside it freezes). Holding one pays ${OBJECTIVES.uplink.income} scrap/s, lights up the fog around it and charges your ⚡ meter. 📦 <b>Supply drops</b> land in pairs from 1:30, every 75 s, announced 10 s ahead to both sides: the first unit to reach a crate takes it (scrap, Veterans, Field Repair, ⚡ charge, or a rare free Lancer). Unclaimed crates burn out after 45 s.</p>
-  <h3>Archipelago</h3><p>Every 📡 Uplink sits on an island only a <b>Condor</b> can reach, and only robot infantry count there: aircraft, the Condor itself and vehicles neither take nor contest them. An island Uplink pays only while your troops stand on it (a hollow pip means it's held but empty). Tap your Condor, then tap an island to drop the squads aboard. You start with a Condor and a squad aboard; lose your last Condor and a free one flies in ${LIFELINE.delay} s later from the map edge by your HQ, or your Goliath if the HQ is gone (with a free squad if you're short of infantry). The open sea stops everything but aircraft — hover tanks included — so the two bridges are the only way across by land.</p>
-  <h3>Last Stand</h3><p>No enemy base: hold out against endless waves. The top bar shows the next wave's theme (four of Air Raid, Armour Column, Artillery, Mixed and Bot Swarm, then a Boss every 5th) and the minimap arrow where it will enter. Clearing a wave pays scrap; with the field clear, <b>Call wave</b> brings the next one early for a bonus.</p>
-  <h3>Ops</h3><p>A short campaign of handcrafted missions with a twist — hold a bridge, deliver scrap under air raids, decapitate a base with a strike group, fight with no income. Each has a goal pill under the clock (tap it for the objectives) and three stars: complete it, plus two harder conditions. The first three are open; every op you complete opens the next.</p>
-  <h3>Career, Daily Op and mutators</h3><p>Wins, Last Stand waves and medals earn XP toward ten ranks; each map and difficulty has three stars (win, win under 8:00 — 12:00 on the Archipelago — and win without losing a building). The <b>Daily Op</b> is one seeded match a day, the same for everyone, and keeps a win streak. <b>Mutators</b> twist a skirmish's rules for both sides (no stars). Tap your rank on the menu for medals and records.</p>
-  <h3>Economy</h3><p>Harvesters mine scrap piles and glowing crystals (worth more) and haul them to your HQ, a Depot or an anchored Goliath. More harvesters, more scrap. Destroyed units leave glinting <b>wrecks</b> worth 30% of their cost (a Last Stand wave's only 5%) for a minute: roll any ground unit over one to salvage it.</p>
-  <h3>Building</h3><p>Open <b>Base</b> and tap a structure to construct it. When it's ready, tap it again: a ghost appears on a free spot near your base. Tap the map (or drag the ghost) to move it, then tap the ghost or <b>✓ Place</b> to build. With a mouse, just click the spot. Build buttons marked ⚔ counter enemies you've seen; a tab marked <b>idle</b> has a factory doing nothing.</p>
-  <h3>Army</h3><p>Tap a unit to select it, drag-hold (long-press) to box-select, double-tap to grab all of that type on screen. With a mouse, Shift+click adds a unit to the selection or takes it out. Tap the ground to attack-move, tap an enemy to attack. <b>Move only</b> retreats without stopping to fight. <b>💤 Idle</b> grabs units with no orders.</p>
-  <h3>Squads</h3><p>Hold a squad chip (<b>1</b>, <b>2</b>, <b>3</b>) to save the selected units into it. Tap it to select them again, double-tap to fly the camera there. It flashes red when a member is hit. Keys: 1–3 select, Ctrl+1–3 (or Shift+1–3) save.</p>
-  <h3>Infantry</h3><p>You start every battle with a <b>Trooper Squad</b> by your HQ. The <b>Assembly Bay</b> trains more: <b>Troopers</b> (cheap rifles that hit air too), <b>Rocket Squads</b> (kill Mastodons and Hornets) and, with a Tech Lab, <b>Sniper Teams</b> (delete other infantry, and stay hidden in woods unless they fire or you come within ${INF.concealRadius} tiles). A squad is one unit of several robots: they fall as it takes damage, and it shoots weaker with each one lost. Squads walk through woods and rough ground at full speed, take half damage in woods and capture Uplinks twice as fast, but Mastodons crush them.</p>
-  <h3>Condor</h3><p>The Airpad's dropship carries two squads over water, rock and anything else. Select squads and tap the Condor (or select the Condor and tap a squad) to load them; then <b>long-press</b> the map to fly there and drop them, or tap <b>⇣ Unload</b> (key U) to drop them where it is. Shot down over land, its squads bail out hurt; over water or rock they go down with it.</p>
-  <h3>Gantry and Goliath</h3><p>With a Fab Plant, an Airpad, a Tech Lab and an Assembly Bay standing you can build the <b>Gantry</b> (one per side, and the enemy always sees it). It builds the <b>Goliath</b>: a giant walking mech and a base on legs. Each one costs ${Math.round(GOLIATH.costStep * 100)}% more for every Goliath you already have. Select it and tap <b>⚓ Anchor</b> (key G) to dig in where it stands (${GOLIATH.anchorTime} s): anchored, harvesters unload at it, it trains squads (Infantry tab, no Assembly Bay needed; tap the map to set their rally point) and you can build within ${GOLIATH.buildRing} tiles of it, even far from base. Those <b>outposts</b> keep working after it leaves, but never extend your build range. <b>⇡ Pack up</b> (G again, ${GOLIATH.packTime} s) before it can walk. It fires mortars, an eye laser, arm cannons and machine guns, and loses them as it is hurt: mortars below ${Math.round(GOLIATH.weapons.mortars.lostBelow * 100)}%, the laser below ${Math.round(GOLIATH.weapons.laser.lostBelow * 100)}%, the cannons below ${Math.round(GOLIATH.weapons.cannons.lostBelow * 100)}% (the machine guns never). Only <b>Menders</b> repair it, and brought back up its weapons reboot. The enemy can always see it.</p>
-  <h3>Lift</h3><p>Two empty Condors can carry a walking Goliath: select both and tap it to hook on, then <b>long-press</b> where to set it down (a tap flies it there and hovers; <b>⇣ Set down</b> or U puts it down where it is). In the air it fires only its machine guns, and if either Condor is shot down it falls: hurt over land, lost over water, sea, lava or rock.</p>
-  <h3>Counters</h3><p>Stingers beat Flak · Flak beats aircraft · Wasps beat tanks · Raptors hunt aircraft · Mastodons crush ground armies · Mortars and Hornets smash bases and squads · Rocket Squads beat Mastodons · Snipers beat infantry · Rocket Squads, Wasps, Lancers and Hornets bring down Goliaths. Long-press any build button for details.</p>
-  <h3>Terrain</h3><p>Roads are fast, mud and woods are slow, woods give cover. Water blocks tanks — Lancers hover across, aircraft fly over everything; the open sea round the Archipelago's islands stops Lancers too. Infantry walk through woods and mud at full speed but can't cross water or rock.</p>
-  <h3>Camera</h3><p>Drag to pan, pinch to zoom, tap the minimap to jump. Pulsing arrows at the screen edge point at fights you can't see (red: you're being hit) — tap one to fly there, or tap ⚡ to cycle through them. Watching AI vs AI, the 🎥 cinematic camera (key C) follows the action by itself; pan or zoom and it hands the camera to you, taking it back a few seconds later.</p>
-  <h3>Speed</h3><p>Tap the <b>1×</b> chip by the clock for 1.5× or 2×; hold the clock to fast-forward at 3×.</p>`;
+  <h3>胜利目标</h3><p>摧毁敌方指挥部及其所有巨像机甲，并守住己方基地：只要己方仍有巨像机甲存活，即使指挥部被毁也不会战败。</p>
+  <h3>开局方案</h3><p>每场遭遇战开始时选择一套配置：<b>闪击</b>（车辆工厂和 3 辆毒刺坦克）、<b>工业</b>（车辆工厂、额外一辆采集车和 200 废料）或<b>空中联队</b>（航空台和 3 架黄蜂无人机）。敌方也会选择方案。</p>
+  <h3>指挥官技能</h3><p>右侧的⚡能量条会缓慢充能，己方单位损失时充能更快。可消耗能量发动<b>炮火打击</b>（3 发炮弹）、<b>电磁脉冲</b>（冻结敌军 4 秒）或<b>空降舱</b>（在视野内投放 3 个单位）：点击技能按钮，再点击地图指定位置。到 6:00 时，双方都会获得<b>天锤轨道打击</b>，之后每隔 ${POWERS.hammer.cooldown / 60} 分钟发动一次。每次打击前都会显示警告圈；红色警告圈属于敌方，及时撤离！</p>
+  <h3>地图目标</h3><p>📡<b>通讯中继站</b>位于各地图争夺激烈的中央区域：让单位进入圆环即可占领（飞机的占领效率减半，采集车无法占领；双方同时在场时进度会暂停）。占领后每秒获得 ${OBJECTIVES.uplink.income} 废料、驱散周围战争迷雾并为⚡技能充能。📦<b>补给空投</b>从 1:30 开始每 75 秒成对降落，双方会提前 10 秒收到通知；最先抵达货箱的单位可获得奖励（废料、老兵、战地维修、⚡能量，或罕见的免费枪骑兵）。货箱在 45 秒后失效。</p>
+  <h3>群岛地图</h3><p>每座📡中继站都位于岛上，只有<b>神鹰运输机</b>能抵达；岛上只有机器人步兵可以占领，飞机、神鹰运输机和载具都无法占领或争夺。岛上中继站只有在己方步兵驻守时才会提供收入（空心标记表示已占领但无人驻守）。选择神鹰运输机，再点击岛屿即可空投机上的小队。开局时你拥有一架神鹰运输机和一支已登机的小队；若最后一架神鹰被击落，${LIFELINE.delay} 秒后会有一架免费的运输机从指挥部或巨像机甲附近的地图边缘飞来（步兵不足时还会附带一支免费小队）。公海会阻挡除飞机外的所有单位，包括悬浮坦克；陆地部队只能通过两座桥梁过海。</p>
+  <h3>最后防线</h3><p>此模式没有敌方基地，你必须抵御无尽的进攻波次。顶部会显示下一波的类型（空袭、装甲纵队、炮兵、混编部队或机器人蜂群，每 5 波出现一次首领），小地图箭头标出敌军入口。清除一波后可获得废料；战场安全时点击<b>召集下一波</b>可提前迎战并获得奖励。</p>
+  <h3>作战行动</h3><p>战役由一系列精心设计的特殊任务组成：守住桥头、在空袭中运送废料、率领突击部队斩首敌方基地，或在没有收入的情况下作战。时钟下方会显示主要目标，点击可查看完整目标。每项行动有三颗星：完成行动可获得一颗，另外两颗对应更难的条件。前三项行动一开始即可游玩；每完成一项就会解锁下一项。</p>
+  <h3>军旅生涯、每日行动与变异规则</h3><p>赢得比赛、坚守最后防线和获得勋章都能赚取经验值并提升军衔。每张地图和每种难度有三颗星：获胜、在规定时间内获胜（群岛地图为 12:00，其余为 8:00）以及不损失建筑获胜。<b>每日行动</b>每天提供一场固定种子的比赛，所有玩家面对相同配置，并记录连胜。<b>变异规则</b>会同时改变双方遭遇战的规则，开启后无法获得星级。点击主菜单上的军衔可查看勋章和纪录。</p>
+  <h3>资源与回收</h3><p>采集车会开采废料堆和价值更高的发光水晶，并将资源运回指挥部、补给站或已锚定的巨像机甲。采集车越多，收入越高。被摧毁的单位会留下闪光的<b>残骸</b>，持续一分钟，可回收其造价的 30%（最后防线中仅为 5%）：让任意地面单位驶过即可回收。</p>
+  <h3>建造</h3><p>打开<b>基地</b>页并点击建筑开始建造。建筑完成后再次点击，选择基地附近的空地放置幽灵预览；点击地图或拖动预览调整位置，再点击预览或<b>✓ 放置</b>完成建造。使用鼠标时直接点击目标位置即可。带有⚔标记的生产按钮可以克制已侦察到的敌军；带有<b>待命</b>标记的页签表示有工厂闲置。</p>
+  <h3>部队操作</h3><p>点击单位进行选择；按住并拖动（长按）可框选，双击可选中屏幕内所有同类单位。使用鼠标时，按住 Shift 并点击可将单位加入选择或从选择中移除。点击地面可下达攻击移动命令，点击敌人可直接攻击。<b>仅移动</b>会让部队撤退且不还击。点击<b>💤 待命</b>可选中没有收到命令的单位。</p>
+  <h3>小队快捷编组</h3><p>长按小队按钮（<b>1</b>、<b>2</b>、<b>3</b>）可将当前选中的单位编入该队。点击按钮重新选择队伍，双击可将镜头移动到队伍位置。队员受击时按钮会闪红。键盘操作：按 1–3 选择小队，按 Ctrl+1–3（或 Shift+1–3）保存编组。</p>
+  <h3>机器人步兵</h3><p>每场战斗开始时，指挥部旁都有一支<b>步兵小队</b>。建造<b>组装厂</b>可训练更多步兵：<b>步兵小队</b>使用廉价步枪，也能攻击空中目标；<b>火箭小队</b>克制乳齿象重坦和黄蜂轰炸机；建造科技实验室后可训练<b>狙击小队</b>，远距离消灭其他步兵，并在树林中隐蔽（开火或敌人进入 ${INF.concealRadius} 格范围时会暴露）。一支小队由多个机器人组成，受伤时成员会逐个倒下，火力也随之降低。步兵穿越树林和崎岖地面时不会减速，在树林中受到的伤害减半，占领中继站的速度加倍，但会被乳齿象重坦碾压。</p>
+  <h3>神鹰运输机</h3><p>航空台生产的运输机可搭载两支小队，飞越水面、岩石及其他地形。选择步兵小队后点击神鹰（或先选神鹰再点击小队）即可登机；随后长按地图指挥运输机飞往目标并空投，或点击<b>⇣ 卸载</b>（快捷键 U）在当前位置卸载。神鹰在陆地上被击落时，乘员会受伤后撤离；在水面或岩石上被击落时，乘员会随运输机一同损失。</p>
+  <h3>巨像组装架与巨像机甲</h3><p>拥有车辆工厂、航空台、科技实验室和组装厂后即可建造<b>巨像组装架</b>（每方限建一座，敌方始终可见）。组装架可生产<b>巨像机甲</b>，这是一座能行走的巨型机甲和移动基地。每拥有一台巨像，下一台的造价就会增加 ${Math.round(GOLIATH.costStep * 100)}%。选择巨像并点击<b>⚓ 锚定</b>（快捷键 G），等待 ${GOLIATH.anchorTime} 秒即可就地部署。部署后采集车可向它交付资源，它也能训练步兵（在步兵页签中生产，无需组装厂；点击地图设置集结点），并可在其 ${GOLIATH.buildRing} 格范围内建造建筑，即使远离主基地也可以。已建成的<b>前哨站</b>在巨像离开后仍可运作，但不会扩大建造范围。再次按 G 使用<b>⇡ 收起支架</b>，等待 ${GOLIATH.packTime} 秒后即可移动。巨像配备肩部迫击炮、眼部激光、臂部火炮和机枪，受损时武器会依次失效：耐久低于 ${Math.round(GOLIATH.weapons.mortars.lostBelow * 100)}% 时迫击炮停用，低于 ${Math.round(GOLIATH.weapons.laser.lostBelow * 100)}% 时激光停用，低于 ${Math.round(GOLIATH.weapons.cannons.lostBelow * 100)}% 时火炮停用（机枪不会停用）。只有<b>修理无人机</b>能维修巨像；武器恢复前需要重新启动。敌方始终能看到巨像机甲。</p>
+  <h3>空运巨像</h3><p>两架空载神鹰运输机可以吊运正在行走的巨像：同时选择两架运输机并点击巨像进行挂载，然后长按目标位置将其运过去并放下（点击目标会让运输机飞过去悬停；点击<b>⇣ 放下</b>或按 U 可在当前位置放下）。巨像在空中只能使用机枪；任一运输机被击落都会导致巨像坠落：落在陆地会受损，落入水域、公海、熔岩或岩石则会损失。</p>
+  <h3>兵种克制</h3><p>毒刺坦克克制防空履带车 · 防空履带车克制飞机 · 黄蜂无人机克制坦克 · 猛禽战机猎杀飞机 · 乳齿象重坦碾压地面部队 · 迫击炮和黄蜂轰炸机摧毁基地与集群 · 火箭小队克制乳齿象重坦 · 狙击小队克制步兵 · 火箭小队、黄蜂无人机、枪骑兵和黄蜂轰炸机可击败巨像机甲。长按任意生产按钮可查看详情。</p>
+  <h3>地形</h3><p>道路可加速，泥地和树林会减速，树林能提供掩护。水域会阻挡坦克，枪骑兵可以悬浮通过，飞机能飞越所有地形；群岛周围的公海也会阻挡枪骑兵。步兵穿越树林和泥地时不会减速，但无法通过水域或岩石。</p>
+  <h3>镜头</h3><p>拖动地图可移动镜头，双指捏合可缩放，点击小地图可快速跳转。屏幕边缘闪烁的箭头会指出视野外的战斗（红色表示己方正在受击）；点击箭头即可前往，或点击⚡循环查看。观看 AI 对战时，按 C 可启用🎥电影镜头自动跟随战局；手动移动或缩放镜头后会暂时交还控制权，几秒后电影镜头会重新接管。</p>
+  <h3>游戏速度</h3><p>点击时钟旁的<b>1×</b>按钮可切换至 1.5× 或 2×；长按时钟可开启 3× 快进。</p>`;
 

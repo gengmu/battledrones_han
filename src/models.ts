@@ -777,19 +777,24 @@ class Viewer {
   }
 
   private renderUi(): void {
+    const animName = (anim: string) => ({
+      Idle: "待机", Drive: "行驶", Walk: "行走", Hover: "悬停", Fly: "飞行", Bank: "转弯",
+      Fire: "开火", Repair: "维修", Wreck: "残骸", Haul: "运输", Aim: "瞄准", March: "行军",
+      Anchor: "锚定", Pack: "收起支架", Build: "建造", Shoot: "射击", Attack: "攻击", Unload: "卸载"
+    } as Record<string, string>)[anim] ?? anim;
     const b = (label: string, pressed: boolean, act: string, cls = "") =>
       `<button type="button" data-act="${act}" aria-pressed="${pressed}"${cls ? ` class="${cls}"` : ""}>${label}</button>`;
     this.ui.innerHTML =
-      this.model.anims.map((a) => b(a, a === this.anim, `anim:${a}`)).join("") +
+      this.model.anims.map((a) => b(animName(a), a === this.anim, `anim:${a}`)).join("") +
       `<span class="sep"></span>` +
       (this.model.neutral
         ? ""
-        : b("Blue", this.faction === "blue", "faction:blue") +
-          b("Red", this.faction === "red", "faction:red", "red") +
+        : b("蓝方", this.faction === "blue", "faction:blue") +
+          b("红方", this.faction === "red", "faction:red", "red") +
           // (the two sides a four-player map adds)
-          b("Green", this.faction === "green", "faction:green", "green") +
-          b("Purple", this.faction === "purple", "faction:purple", "purple")) +
-      b("↻ Spin", this.controls.autoRotate, "spin");
+            b("绿方", this.faction === "green", "faction:green", "green") +
+            b("紫方", this.faction === "purple", "faction:purple", "purple")) +
+          b("↻ 自动旋转", this.controls.autoRotate, "spin");
   }
 
   click(act: string): void {
@@ -868,7 +873,7 @@ for (const [tab, t] of Object.entries(TABS) as [Tab, (typeof TABS)[Tab]][]) {
             (k) => `<section class="row" id="${k}">
               ${t.card(k)}
               <div class="viewer" data-kind="${k}">
-                ${renderer ? `<canvas aria-label="${t.name(k)} 3D model"></canvas><div class="hint">Drag to turn · pinch or ⌃-scroll to zoom</div>` : `<p class="nogl">This browser can't show 3D models (WebGL is off or unavailable).</p>`}
+                ${renderer ? `<canvas aria-label="${t.name(k)} 3D 模型"></canvas><div class="hint">拖动旋转 · 双指捏合或按住 Ctrl 滚动缩放</div>` : `<p class="nogl">当前浏览器无法显示 3D 模型（WebGL 未启用或不可用）。</p>`}
                 <div class="controls"></div>
               </div>
             </section>`

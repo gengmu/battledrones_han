@@ -27,7 +27,7 @@ export function createObjectivePill(world: World, player: Faction, spectator: bo
   if (!bar || (o.uplinks.length === 0 && o.dropSites.length === 0)) return null;
   const el = document.createElement("div");
   el.className = "objpill";
-  el.innerHTML = `<span class="ol" title="Uplinks"><b>📡</b><span class="pips"></span></span><span class="lf" title="A free Condor is on its way" hidden></span><span class="od" title="Supply drops"></span>`;
+  el.innerHTML = `<span class="ol" title="通讯中继站"><b>📡</b><span class="pips"></span></span><span class="lf" title="免费神鹰运输机正在赶来" hidden></span><span class="od" title="补给空投"></span>`;
   bar.appendChild(el);
   const pipsEl = el.querySelector<HTMLElement>(".pips")!;
   const dropEl = el.querySelector<HTMLElement>(".od")!;
@@ -65,7 +65,7 @@ export function createObjectivePill(world: World, player: Faction, spectator: bo
         .join("");
       const held = o.uplinks.filter((l) => l.owner === player);
       const unmanned = held.filter(idle).length;
-      el.title = `Uplinks: you hold ${held.length} of ${o.uplinks.length}${unmanned ? ` (${unmanned} with no troops on them: not paying)` : ""}`;
+      el.title = `通讯中继站：我方占领 ${held.length}/${o.uplinks.length}${unmanned ? `（${unmanned} 处无人驻守，不会提供收入）` : ""}`;
     }
     // a free replacement Condor on its way (lifeline.ts)
     const due = spectator ? null : world.lifeline?.[player]?.due ?? null;

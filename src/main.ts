@@ -26,8 +26,11 @@ import type { VersusFeed } from "./versus/feed";
 import type * as FfaLobby from "./ffa/lobby";
 import type { FfaFeed } from "./ffa/feed";
 import { aiStrategy } from "./game/meta";
+import { mountZhCn } from "./ui/zh-cn";
 
 document.addEventListener("contextmenu", (e) => e.preventDefault());
+document.documentElement.lang = "zh-CN";
+mountZhCn(document.getElementById("hud")!);
 
 // iOS Safari ignores user-scalable=no: pinch zooms the PAGE (scaling the
 // HUD with it) and offers no way back. Kill browser zoom at the source —
@@ -469,9 +472,9 @@ function showMenu(linkedMap?: string | null): void {
       card.classList.toggle("uncharted", blind);
       const img = card.querySelector("img")!;
       img.src = blind ? BLANK_IMG : mapThumbUrl(randomId);
-      card.querySelector(".mn")!.textContent = blind ? "Uncharted" : def.name;
+      card.querySelector(".mn")!.textContent = blind ? "未知区域" : isRandomMapId(randomId) ? "随机战场" : def.name;
       card.querySelector(".mb")!.textContent = `${RANDOM_MAP_SIZE}×${RANDOM_MAP_SIZE} · ${def.biome} · #${code}`;
-      card.title = blind ? `Uncharted (${def.biome}, seed ${code})` : `${def.name} (${def.biome}, seed ${code}) · tap again to view the whole map`;
+      card.title = blind ? `未知区域（${def.biome}，种子 ${code}）` : isRandomMapId(randomId) ? `随机战场（${def.biome}，种子 ${code}）· 再次点击查看完整地图` : `${def.name}（${def.biome}）· 再次点击查看完整地图`;
     }
     menu.querySelectorAll<HTMLElement>("#rndview button").forEach((el) => {
       const on = (el.dataset.u === "1") === blind;
@@ -568,7 +571,7 @@ function showMenu(linkedMap?: string | null): void {
     }
     const sel = ops.selected();
     menu.querySelector("#play")!.textContent = opsMode
-      ? ops.locked(sel) ? "🔒 Locked" : `▶ Op: ${sel.title}`
+      ? ops.locked(sel) ? "🔒 尚未解锁" : "▶ 开始行动"
       : survival ? "▶ Start Last Stand" : "▶ Play";
     menu.querySelector("#play")!.classList.toggle("locked", opsMode && ops.locked(sel));
     menu.querySelector("#play-spectate")!.textContent = survival ? "🤖 Watch AI defend" : "🤖 Watch AI vs AI";

@@ -106,13 +106,15 @@ function rankBadgeHtml(c: CareerData): string {
 
 function dailyHtml(op: DailyOp, c: CareerData): string {
   const day = today();
+  const date = new Date(op.day * 86_400_000);
+  const weekdays = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
   const streak = currentStreak(c, day);
   const wonToday = c.daily.lastWin === op.day;
   const muts = op.mutators.map((id) => `<span class="dl-mut">${MUTATORS[id].icon} ${MUTATORS[id].name}</span>`).join("");
   return `
     <div class="dl-head">
       <span class="dl-tag">📅 Daily Op #${op.number}</span>
-      <span class="dl-date">${op.label}</span>
+      <span class="dl-date">${weekdays[date.getUTCDay()]} ${date.getUTCMonth() + 1}月${date.getUTCDate()}日</span>
       <span class="dl-streak${streak > 0 ? " hot" : ""}" title="Daily Op win streak">🔥 ${streak}</span>
     </div>
     <div class="dl-body">
@@ -121,7 +123,7 @@ function dailyHtml(op: DailyOp, c: CareerData): string {
         <b>${mapName(op.mapId)}</b>
         <span class="dl-vs">vs ${STRATEGIES[op.strategy].label} · <i class="${op.difficulty}">${diffName(op.difficulty)}</i></span>
       </div>
-      <button class="dl-play${wonToday ? " done" : ""}" id="dl-play">${wonToday ? "✓ Won<small>replay</small>" : "▶ Play"}</button>
+      <button class="dl-play${wonToday ? " done" : ""}" id="dl-play">${wonToday ? "✓ 已胜利<small>重玩</small>" : "▶ 开始行动"}</button>
       <span class="dl-muts">${muts}</span>
     </div>`;
 }
@@ -215,11 +217,11 @@ export function showMutatorSheet(host: HTMLElement, onDone: () => void): void {
   const wrap = openSheet(
     host,
     "mutsheet",
-    `<h2>🧪 Mutators</h2>
-     <p class="sh-sub">Twist the rules of your next skirmish. Both sides play by them.</p>
+    `<h2>🧪 变异规则</h2>
+     <p class="sh-sub">改变下一场遭遇战的规则，双方都会受到影响。</p>
      <div class="mutgrid">${chips}</div>
-     <p class="sh-note">Mutated matches earn XP and medals but no map stars.</p>
-     <div class="sh-actions"><button class="cta alt" id="mut-clear">Clear all</button><button class="cta sheet-close" id="mut-done">Done</button></div>`
+    <p class="sh-note">变异规则对战仍可获得经验和勋章，但不会获得地图星级。</p>
+    <div class="sh-actions"><button class="cta alt" id="mut-clear">全部清除</button><button class="cta sheet-close" id="mut-done">完成</button></div>`
   );
   const refresh = () =>
     wrap.querySelectorAll<HTMLElement>(".mutchip").forEach((el) => {
@@ -286,25 +288,25 @@ export function showCareerSheet(host: HTMLElement, c: CareerData = loadCareer())
        <div><h2>${r.name}</h2>
          <p class="cs-xp">${fmt(c.xp)} XP${r.next !== null ? ` · ${fmt(r.next - c.xp)} to ${r.nextName}` : " · top rank"}</p>
          <div class="rb-bar big"><i style="width:${(r.progress * 100).toFixed(1)}%"></i></div></div>
-       <button class="sheet-close x" aria-label="Close">✕</button></div>
+       <button class="sheet-close x" aria-label="关闭">✕</button></div>
      <div class="cs-stats">
-       <span><b>${c.wins}</b>wins</span><span><b>${c.losses}</b>losses</span>
-       <span><b>${totalStars}</b>/${MAPS.length * 9} stars</span>
-       <span><b>🔥 ${currentStreak(c, day)}</b>daily streak${c.daily.bestStreak > 1 ? ` (best ${c.daily.bestStreak})` : ""}</span>
+       <span><b>${c.wins}</b>胜场</span><span><b>${c.losses}</b>败场</span>
+       <span><b>${totalStars}</b>/${MAPS.length * 9} 星</span>
+       <span><b>🔥 ${currentStreak(c, day)}</b>每日连胜${c.daily.bestStreak > 1 ? `（最佳 ${c.daily.bestStreak}）` : ""}</span>
      </div>
-     <h3>Ops <small>${opsCompleted(c)}/${OPS.length} complete</small></h3>
+     <h3>作战行动 <small>${opsCompleted(c)}/${OPS.length} 已完成</small></h3>
      <table class="cs-table">${OPS.map((o) => {
        const r = c.ops[o.id];
        return `<tr><td>${o.icon} ${o.title}</td><td class="st${r?.stars ? " got" : ""}">${starsText(r?.stars ?? 0)}</td><td>${r?.bestSecs != null ? fmtClock(r.bestSecs) : "—"}</td></tr>`;
      }).join("")}</table>
-     <h3>Medals</h3><div class="medalgrid">${medalCells}</div>
-     <h3>Map stars <small>${STAR_LABELS.map((l, i) => `${"★".repeat(i + 1)} ${l.toLowerCase()}${i === 1 ? ownTimes : ""}`).join(" · ")}</small></h3>
+    <h3>勋章</h3><div class="medalgrid">${medalCells}</div>
+    <h3>地图星级 <small>${STAR_LABELS.map((l, i) => `${"★".repeat(i + 1)} ${["win", "win in under", "without losing"][i] ?? l.toLowerCase()}${i === 1 ? ownTimes : ""}`).join(" · ")}</small></h3>
      <table class="cs-table"><tr><th></th>${diffs.map((d) => `<th>${diffName(d)}</th>`).join("")}</tr>${starRows}</table>
-     <h3>Last Stand bests <small>${c.laststand.runs} run${c.laststand.runs === 1 ? "" : "s"} · ${fmt(c.laststand.waves)} waves in all</small></h3>
+    <h3>最后防线纪录 <small>${c.laststand.runs} 场 · 累计 ${fmt(c.laststand.waves)} 波</small></h3>
      <table class="cs-table"><tr><th></th>${diffs.map((d) => `<th>${diffName(d)}</th>`).join("")}</tr>${lsRows}</table>
-     <h3>Ranks</h3><ol class="ladder">${ladder}</ol>
-     <p class="sh-note">XP: wins 100 · losses 30 (× Easy 1 / Normal 1.5 / Hard 2.2) · 25 per medal · Last Stand 10 per wave · Daily Op win +100 · Ops 60 per clear, +100 the first time, +40 per new star. Spectated games don't count.</p>
-     <div class="sh-actions"><button class="cta sheet-close">Close</button></div>`
+    <h3>军衔</h3><ol class="ladder">${ladder}</ol>
+    <p class="sh-note">经验值：胜利 +100 · 失败 +30（简单 ×1、普通 ×1.5、困难 ×2.2）· 每枚勋章 +25 · 最后防线每波 +10 · 每日行动胜利 +100 · 行动通关 +60，首次通关额外 +100，每获得一颗新星 +40。旁观比赛不计入。</p>
+    <div class="sh-actions"><button class="cta sheet-close">关闭</button></div>`
   );
 }
 

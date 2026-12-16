@@ -10,12 +10,12 @@ export function showReplayPicker(host: HTMLElement, watch: (json: string) => Pro
   const wrap = openSheet(
     host,
     "replaysheet",
-    `<h2>🎬 Watch a replay</h2>
-     <p class="sh-sub">Paste a battle record: the <b>.json</b> file an agent battle writes to <code>battles/</code> (<code>llm battledrones run</code>, <code>tools/arena.ts</code>). Or pick the file.</p>
+    `<h2>🎬 观看战斗回放</h2>
+     <p class="sh-sub">粘贴战斗记录：AI 对战生成并保存在 <code>battles/</code> 中的 <b>.json</b> 文件（可由 <code>llm battledrones run</code> 或 <code>tools/arena.ts</code> 生成），也可以直接选择文件。</p>
      <textarea id="replay-json" spellcheck="false" autocomplete="off" placeholder='{"v":1,"map":"riverlands",…}'></textarea>
-     <label class="cta alt replay-file">📂 Choose a file…<input type="file" accept=".json,application/json" hidden></label>
+     <label class="cta alt replay-file">📂 选择文件…<input type="file" accept=".json,application/json" hidden></label>
      <p class="sh-note replay-error" role="alert" hidden></p>
-     <div class="sh-actions"><button class="cta alt sheet-close">Cancel</button><button class="cta" id="replay-go">▶ Watch</button></div>`
+     <div class="sh-actions"><button class="cta alt sheet-close">取消</button><button class="cta" id="replay-go">▶ 观看</button></div>`
   );
   const text = wrap.querySelector<HTMLTextAreaElement>("#replay-json")!;
   const error = wrap.querySelector<HTMLElement>(".replay-error")!;

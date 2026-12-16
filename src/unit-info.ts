@@ -11,87 +11,87 @@ import { Terrain, type ArmorClass, type BuildingKind, type UnitKind } from "./si
 
 export const FEATURES: Record<UnitKind, string[]> = {
   harvester: [
-    "Your economy: drives to the nearest scrap or crystal field, fills its hold and hauls it back to the HQ or a Depot.",
-    "Crystal is worth 1.6× scrap per load, so crystal fields are worth fighting over.",
-    "Unarmed and slow; air raids hunt them first. Build a Depot near distant fields to shorten the trip.",
-    "Leaves no salvage when destroyed."
+    "经济核心：驶往最近的废料堆或水晶区，装满后运回指挥部或补给站。",
+    "每趟水晶收益是废料的 1.6 倍，因此值得争夺水晶区。",
+    "没有武装且速度较慢，容易成为空袭目标。可在远处资源区附近建造补给站缩短运输路线。",
+    "被摧毁后不会留下可回收残骸。"
   ],
   scout: [
-    "The fastest thing on the map, with the widest sight of any unit.",
-    "Unarmed: use it to find the enemy base, spot fields and watch for attacks coming through the fog.",
-    "Cheap and quick to build — losing one is fine if it bought you information."
+    "全场速度最快、视野最广的单位。",
+    "没有武装：用它寻找敌方基地、发现资源区，并监视战争迷雾中的敌军动向。",
+    "造价低、生产快；只要换来有价值的情报，损失一架也值得。"
   ],
   stinger: [
-    "Cheap, fast light tank with a turreted cannon — the backbone of an early army.",
-    "Quick enough to raid harvesters and outrun slower armour.",
-    "Wins cost-for-cost against Flak Crawlers, Mortars and Lancers, but cannot shoot at aircraft."
+    "造价低、速度快的轻型坦克，配有炮塔，是前期军队的主力。",
+    "适合突袭采集车，也能甩开较慢的装甲单位。",
+    "同等造价下克制防空履带车、迫击炮和枪骑兵，但无法攻击空中目标。"
   ],
   "flak-crawler": [
-    "The dedicated anti-air answer: rapid flak bursts that shred drones, extra-effective against light airframes.",
-    "Beats every aircraft cost-for-cost, including Hornet bombers.",
-    "Completely helpless against ground units — escort it with tanks."
+    "专职防空单位：快速发射高射炮弹撕碎无人机，对轻型机体尤其有效。",
+    "同等造价下克制所有飞机，包括黄蜂轰炸机。",
+    "完全无法对抗地面单位，需要坦克护卫。"
   ],
   mortar: [
-    "Long-range artillery: out-ranges every turret and SAM Site, making it the tool for cracking a base.",
-    "Shells are real projectiles with splash, aimed where the target was — fast units can dodge them.",
-    "Has a minimum range and light armour: anything that closes the distance tears it apart."
+    "远程火炮：射程超过所有炮塔和防空导弹阵地，是攻破基地的重要武器。",
+    "炮弹会飞行并造成范围伤害，瞄准目标所在位置；速度快的单位可以躲避。",
+    "有最小射程且装甲薄弱，敌人近身后很容易被摧毁。"
   ],
   mastodon: [
-    "Super-heavy twin-cannon tank with by far the most HP of any tank.",
-    "Its cannons hit heavy armour harder, and it crushes Stingers, Flak and Mortars.",
-    "Slow and unable to shoot at air — Wasps and Lancers are its nightmare."
+    "超重型双炮坦克，生命值远高于其他坦克。",
+    "双炮对重型装甲伤害更高，还能碾压毒刺坦克、防空履带车和迫击炮。",
+    "速度较慢且无法攻击空中目标，黄蜂无人机和枪骑兵是它的克星。"
   ],
   lancer: [
-    "Hover tank: crosses water and shallows and ignores rough ground, opening routes no tracked unit can take.",
-    "Its laser burns through heavy armour (1.55×), making it the Mastodon killer.",
-    "The only tank that can also shoot aircraft, at reduced effect."
+    "悬浮坦克：可穿越水域和浅滩，并无视崎岖地面，开辟履带单位无法通行的路线。",
+    "激光对重型装甲造成 1.55 倍伤害，是乳齿象重坦的克星。",
+    "唯一能攻击空中目标的坦克，但伤害会降低。"
   ],
   wasp: [
-    "Rocket strike drone that flies over every obstacle to hit ground targets.",
-    "Beats tanks and artillery cost-for-cost — great for harassing harvesters and Mortars.",
-    "Dies quickly to Flak, Raptors and SAM Sites."
+    "火箭攻击无人机，可飞越所有障碍攻击地面目标。",
+    "同等造价下克制坦克和火炮，适合骚扰采集车与迫击炮。",
+    "容易被防空履带车、猛禽战机和防空导弹阵地击落。"
   ],
   raptor: [
-    "Air superiority interceptor: fast missiles that hunt other aircraft.",
-    "Counters Wasps, Hornets and Menders.",
-    "Cannot attack anything on the ground."
+    "制空拦截机：使用高速导弹猎杀其他飞机。",
+    "克制黄蜂无人机、黄蜂轰炸机和修理无人机。",
+    "无法攻击任何地面目标。"
   ],
   hornet: [
-    "Heavy armoured bomber that carpet-bombs ground units and buildings with splash damage.",
-    "Explosive bombs do 1.35× damage to structures — ideal for flattening a base.",
-    "Bombs are projectiles that can be dodged, and it needs an escort against Flak, Raptors and SAMs."
+    "重型装甲轰炸机，可用范围轰炸攻击地面单位和建筑。",
+    "爆炸弹对建筑造成 1.35 倍伤害，适合夷平敌方基地。",
+    "炸弹会飞行，可以躲避；它需要护航来应对防空履带车、猛禽战机和防空导弹阵地。"
   ],
   mender: [
-    "Repair drone: a beam that heals one damaged friendly unit or building in range at a time.",
-    "Keeps an army in the fight longer; the AI uses them as army escorts.",
-    "Unarmed and lightly armoured — Raptors and Flak pick them off."
+    "维修无人机：使用光束修复射程内一名受损友军单位或建筑。",
+    "延长军队的作战时间；AI 会让它伴随部队行动。",
+    "没有武装且装甲薄弱，容易被猛禽战机和防空履带车击落。"
   ],
   trooper: [
-    `Five rifle bots fighting as one squad: one HP pool, and a robot falls each time it loses a fifth of it — the squad's firepower falls with them.`,
-    "The cheapest unit that can shoot aircraft, at half effect. Every side starts the match with one squad.",
-    `Walks through woods and rough ground at full speed, and takes only ${Math.round(INFANTRY.woodsCover * 100)}% damage in woods (vehicles: ${Math.round(TERRAIN[Terrain.Forest].cover * 100)}%).`,
-    `Captures Uplinks ${INFANTRY.captureWeight}× as fast as a vehicle and picks up supply crates. Leaves no wreck.`
+    `五名步枪机器人组成一支小队，共用生命值；每损失五分之一生命值就会倒下一名机器人，小队火力也会随之降低。`,
+    "造价最低的防空单位，但对空伤害减半。双方开局时各有一支小队。",
+    `穿越树林和崎岖地面时不会减速，在树林中只受到 ${Math.round(INFANTRY.woodsCover * 100)}% 伤害（载具受到 ${Math.round(TERRAIN[Terrain.Forest].cover * 100)}% 伤害）。`,
+    `占领通讯中继站的速度是载具的 ${INFANTRY.captureWeight} 倍，还能拾取补给箱。不会留下残骸。`
   ],
   "rocket-squad": [
-    `Three bots with shoulder-fired rockets: cannon damage that hits heavy armour ${DAMAGE_VS.cannon.heavy}× — the cheap answer to Mastodons.`,
-    `Also fires at aircraft (${UNITS["rocket-squad"].airMult}×), so Hornets and Wasps pay for low passes.`,
-    "Weak against other infantry: Troopers and Snipers cut it down."
+    `三名机器人使用肩扛式火箭，火炮对重型装甲造成 ${DAMAGE_VS.cannon.heavy} 倍伤害，是对付乳齿象重坦的廉价选择。`,
+    `也能攻击飞机（伤害倍率 ${UNITS["rocket-squad"].airMult}），让低空掠过的黄蜂轰炸机和黄蜂无人机付出代价。`,
+    "容易被其他步兵克制：步兵小队和狙击小队都能将其击败。"
   ],
   sniper: [
-    `Two marksmen with rail-rifles: precision damage, ${Math.round(shotDamage(UNITS.sniper))} per shot and ${DAMAGE_VS.precision.infantry}× against infantry — one shot drops about three Trooper robots.`,
-    `Hidden in woods: enemies only see it within ${INFANTRY.concealRadius} tiles, until ${INFANTRY.concealAfterShot} s after it fires.`,
-    "Next to useless against armour and buildings, and slow to fire: keep vehicles away from it."
+    `两名神射手使用电磁步枪造成精准伤害，每发 ${Math.round(shotDamage(UNITS.sniper))} 点；对步兵伤害倍率为 ${DAMAGE_VS.precision.infantry}，一枪约能击倒三名步枪机器人。`,
+    `潜伏在树林时，敌人必须进入 ${INFANTRY.concealRadius} 格范围才能发现它；开火后 ${INFANTRY.concealAfterShot} 秒内会暴露。`,
+    "对装甲和建筑几乎无效，射速也较慢；注意让载具远离它。"
   ],
   condor: [
-    `Dropship: carries ${UNITS.condor.capacity} infantry squads over water, rock and anything else in the way. Unarmed.`,
-    `Select squads and tap the Condor to load them (1 s each, once they reach it); long-press the map to fly there and drop them (it hovers ${INFANTRY.unloadHover} s), or tap Unload.`,
-    `Shot down over land, its squads bail out with at most ${Math.round(INFANTRY.bailoutHp * 100)}% HP; over water or rock they are lost with it.`
+    `运输机：可搭载 ${UNITS.condor.capacity} 支步兵小队，飞越水面、岩石及其他地形。没有武装。`,
+    `选择小队后点击神鹰运输机即可登机（每队登机需要 1 秒）；长按地图飞往目标并空投（运输机会悬停 ${INFANTRY.unloadHover} 秒），也可点击“卸载”。`,
+    `在陆地上被击落时，机上小队会带着至多 ${Math.round(INFANTRY.bailoutHp * 100)}% 生命值撤离；在水域或岩石上被击落则会一同损失。`
   ],
   goliath: [
-    "A giant walking mech and a mobile base: shoulder mortars, an eye laser, arm cannons and machine guns that hit aircraft too.",
-    `Anchor it (${GOLIATH.anchorTime} s to dig in, ${GOLIATH.packTime} s to pack up) and it takes harvesters' scrap, trains infantry, and lets you build outposts within ${GOLIATH.buildRing} tiles of it, anywhere on the map.`,
-    `Loses its weapons as it is hurt: mortars below ${Math.round(GOLIATH.weapons.mortars.lostBelow * 100)}% HP, the laser below ${Math.round(GOLIATH.weapons.laser.lostBelow * 100)}%, the cannons below ${Math.round(GOLIATH.weapons.cannons.lostBelow * 100)}%. Only Menders repair it, and each weapon reboots once it is mended.`,
-    `Always visible to the enemy. Two empty Condors can carry it; while a side has a Goliath, losing its HQ doesn't lose the game. Each one costs ${Math.round(GOLIATH.costStep * 100)}% more for every Goliath you already have.`
+    "巨型行走机甲兼移动基地，配有肩部迫击炮、眼部激光、臂部火炮和可攻击飞机的机枪。",
+    `锚定部署需要 ${GOLIATH.anchorTime} 秒，收起支架需要 ${GOLIATH.packTime} 秒。部署后可接收采集车交付的废料、训练步兵，并能在地图任意位置以自身为中心 ${GOLIATH.buildRing} 格内建造前哨站。`,
+    `受损时武器会依次失效：耐久低于 ${Math.round(GOLIATH.weapons.mortars.lostBelow * 100)}% 时迫击炮停用，低于 ${Math.round(GOLIATH.weapons.laser.lostBelow * 100)}% 时激光停用，低于 ${Math.round(GOLIATH.weapons.cannons.lostBelow * 100)}% 时火炮停用。只有修理无人机能维修；修好后武器会重新启动。`,
+    `敌方始终可见。两架空载神鹰运输机可以吊运它；只要己方仍有巨像机甲存活，即使指挥部被毁也不会战败。每拥有一台，下一台的造价就会增加 ${Math.round(GOLIATH.costStep * 100)}%。`
   ]
 };
 
@@ -104,11 +104,11 @@ export const GROUPS: { title: string; kinds: UnitKind[] }[] = [
 ];
 
 const BUILT_AT: Record<string, string> = { hq: "指挥部", "fab-plant": "车辆工厂", airpad: "航空台", "assembly-bay": "组装厂", gantry: "巨像组装架" };
-const TARGETS = { ground: "Ground", air: "Air", both: "Ground + air", none: "Unarmed" };
+const TARGETS = { ground: "地面", air: "空中", both: "地面与空中", none: "无武装" };
 
 type Threat = UnitKind | "turret" | "sam-site";
 const threatName = (k: Threat): string =>
-  k === "turret" ? "Turret" : k === "sam-site" ? "SAM Site" : UNITS[k].name;
+  k === "turret" ? "炮塔" : k === "sam-site" ? "防空导弹阵地" : UNITS[k].name;
 const threatLink = (k: Threat): string =>
   k in UNITS ? `<a href="#${k}">${threatName(k)}</a>` : threatName(k);
 
@@ -125,10 +125,10 @@ const fmt = (n: number): string => String(Math.round(n * 100) / 100);
 function goliathWeapon(w: GoliathWeaponStats): string {
   const bits = [
     `<b>${w.name}</b> ${w.dmgType}`,
-    `${fmt(shotDamage(w))} every ${w.shotInterval ?? 0.5}s`,
-    `range ${w.range}${w.minRange ? ` (min ${w.minRange})` : ""}`,
-    w.targets === "both" ? "ground + air" : w.targets,
-    w.lostBelow > 0 ? `offline below ${Math.round(w.lostBelow * 100)}% HP` : "never offline"
+    `每 ${w.shotInterval ?? 0.5} 秒造成 ${fmt(shotDamage(w))} 点伤害`,
+    `射程 ${w.range}${w.minRange ? `（最小射程 ${w.minRange}）` : ""}`,
+    w.targets === "both" ? "可攻击地面与空中" : w.targets === "air" ? "可攻击空中" : "可攻击地面",
+    w.lostBelow > 0 ? `耐久低于 ${Math.round(w.lostBelow * 100)}% 时停用` : "不会停用"
   ];
   return bits.join(" · ");
 }
@@ -138,23 +138,23 @@ function weaponLine(kind: UnitKind): string {
   // four weapon systems, the long-ranged first (damage takes them in that order)
   if (kind === "goliath")
     return (["mortars", "laser", "cannons", "mg"] as const).map((k) => goliathWeapon(GOLIATH.weapons[k])).join("<br />");
-  if (u.heal) return `<b>Repair beam</b> · ${u.heal} HP/s · range ${u.range}`;
+  if (u.heal) return `<b>维修光束</b> · 每秒 ${u.heal} 点 · 射程 ${u.range}`;
   return armedLine(u);
 }
 
 /** A unit's or building's weapon: its damage type, how hard and how often, and what it's strong against. */
 function armedLine(u: ArmedStats): string {
-  if (u.targets === "none") return "<b>No weapon</b>";
+  if (u.targets === "none") return "<b>无武装</b>";
   const strong = (Object.entries(DAMAGE_VS[u.dmgType!]) as [ArmorClass, number][])
     .filter(([a, m]) => a !== "structure" ? m > 1 : m >= 1.3)
-    .map(([a, m]) => `${a === "structure" ? "buildings" : a === "infantry" ? "infantry" : `${a} armour`} ×${m}`);
+    .map(([a, m]) => `${a === "structure" ? "建筑" : a === "infantry" ? "步兵" : `${({ light: "轻型", medium: "中型", heavy: "重型" } as Record<string, string>)[a] ?? a}装甲`} ×${m}`);
   const bits = [
-    `<b>${u.dmgType}</b> damage`,
-    `${fmt(shotDamage(u))} per shot every ${u.shotInterval ?? 0.5}s`,
-    u.minRange ? `min range ${u.minRange}` : "",
-    u.splash ? `splash ${u.splash} tiles` : "",
-    u.airMult ? `×${u.airMult} vs air` : "",
-    strong.length ? `strong vs ${strong.join(", ")}` : ""
+    `<b>${({ kinetic: "动能", cannon: "火炮", explosive: "爆炸", laser: "激光", precision: "精准" } as Record<string, string>)[u.dmgType!] ?? u.dmgType}</b> 伤害`,
+    `每 ${u.shotInterval ?? 0.5} 秒发射一次，每发 ${fmt(shotDamage(u))} 点伤害`,
+    u.minRange ? `最小射程 ${u.minRange}` : "",
+    u.splash ? `范围伤害 ${u.splash} 格` : "",
+    u.airMult ? `对空倍率 ×${u.airMult}` : "",
+    strong.length ? `擅长攻击：${strong.join("、")}` : ""
   ];
   return bits.filter(Boolean).join(" · ");
 }
@@ -170,7 +170,7 @@ export function card(kind: UnitKind, { portrait = true, id = true } = {}): strin
   const fears = counteredBy(kind);
   const tags = [
     `<span class="tag">${u.hover ? "悬浮" : u.squad ? "步兵" : u.domain === "air" ? "空中" : "地面"}</span>`,
-    `<span class="tag">${u.armor === "infantry" ? `${u.squad} 人小队` : `${u.armor} 装甲`}</span>`,
+    `<span class="tag">${u.armor === "infantry" ? `${u.squad} 人小队` : `${({ light: "轻型", medium: "中型", heavy: "重型", structure: "建筑" } as Record<string, string>)[u.armor] ?? u.armor}装甲`}</span>`,
     u.capacity ? `<span class="tag">可运载 ${u.capacity} 个小队</span>` : "",
     `<span class="tag">${BUILT_AT[u.builtAt]}</span>`,
     u.requires ? `<span class="tag tech">⚗ 需要科技实验室</span>` : ""
@@ -178,8 +178,8 @@ export function card(kind: UnitKind, { portrait = true, id = true } = {}): strin
   const matchups =
     beats.length || fears.length
       ? `<div class="matchups">
-          <div class="beats"><h4>克制</h4>${beats.map(threatLink).join(", ") || "—"}</div>
-          <div class="fears"><h4>惧怕</h4>${fears.map(threatLink).join(", ") || "—"}</div>
+          <div class="beats"><h4>克制</h4>${beats.map(threatLink).join("、") || "—"}</div>
+          <div class="fears"><h4>惧怕</h4>${fears.map(threatLink).join("、") || "—"}</div>
         </div>`
       : "";
   return `<article${id ? ` id="${kind}"` : ""}>
@@ -192,14 +192,14 @@ export function card(kind: UnitKind, { portrait = true, id = true } = {}): strin
       </div>
     </div>
     <div class="stats">
-      ${stat(u.cost, "废铁")}
-      ${stat(u.hp, "HP")}
+      ${stat(u.cost, "废料")}
+      ${stat(u.hp, "生命值")}
       ${stat(u.speed, "速度")}
       ${stat(u.sight, "视野")}
-      ${stat(u.dps || (u.heal ? `+${u.heal}` : "—"), u.heal ? "修复/秒" : "伤害/秒")}
+      ${stat(u.dps || (u.heal ? `+${u.heal}` : "—"), u.heal ? "维修/秒" : "伤害/秒")}
       ${stat(u.range || "—", "射程")}
-      ${stat(TARGETS[u.targets], "攻击")}
-      ${stat(`${u.buildTime}s`, "建造")}
+      ${stat(TARGETS[u.targets], "攻击目标")}
+      ${stat(`${u.buildTime}s`, "生产时间")}
     </div>
     <div class="weapon">${weaponLine(kind)}</div>
     <ul class="features">${FEATURES[kind].map((f) => `<li>${f}</li>`).join("")}</ul>
@@ -214,10 +214,10 @@ export type ObjectiveKind = "uplink" | "supply-crate";
 export type SiteKind = BuildingKind | ObjectiveKind;
 
 export const BUILDING_GROUPS: { title: string; kinds: SiteKind[] }[] = [
-  { title: "Command and economy", kinds: ["hq", "depot", "radar"] },
-  { title: "Production", kinds: ["fab-plant", "airpad", "assembly-bay", "tech-lab", "gantry"] },
-  { title: "Defences", kinds: ["turret", "sam-site"] },
-  { title: "Map objectives", kinds: ["uplink", "supply-crate"] }
+  { title: "指挥与经济", kinds: ["hq", "depot", "radar"] },
+  { title: "生产设施", kinds: ["fab-plant", "airpad", "assembly-bay", "tech-lab", "gantry"] },
+  { title: "防御设施", kinds: ["turret", "sam-site"] },
+  { title: "地图目标", kinds: ["uplink", "supply-crate"] }
 ];
 
 const isObjective = (k: SiteKind): k is ObjectiveKind => k === "uplink" || k === "supply-crate";
@@ -226,26 +226,26 @@ const D = OBJECTIVES.drops;
 const mmss = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const OBJECTIVE_INFO: Record<ObjectiveKind, { name: string; role: string; tags: string[]; stats: [string | number, string][]; features: string[] }> = {
   uplink: {
-    name: "Uplink relay",
-    role: "A capturable relay in the contested middle of the map: scrap, vision and command charge to whoever holds it.",
-    tags: ["Neutral", "Capturable"],
-    stats: [[`${U.income}/s`, "Scrap"], [U.sight, "Sight"], [U.radius, "Zone"], [`~${Math.round(100 / U.maxRate)}s`, "Capture"]],
+    name: "通讯中继站",
+    role: "位于地图中央的可占领中继设施，为控制方提供废料、视野和指挥官能量。",
+    tags: ["中立", "可占领"],
+    stats: [[`${U.income}/秒`, "废料收入"], [U.sight, "视野"], [U.radius, "控制范围"], [`约 ${Math.round(100 / U.maxRate)} 秒`, "占领时间"]],
     features: [
-      `Park units in its ${U.radius}-tile zone to swing the capture bar your way: neutral to yours takes about ${Math.round(100 / U.maxRate)} s with four units, taking it off the enemy twice that.`,
-      `Infantry squads count ${INFANTRY.captureWeight}× and aircraft ${U.airWeight}×; harvesters don't count.`,
-      `Its holder earns ${U.income} scrap a second, sees ${U.sight} tiles around it and charges their command meter for calldowns.`,
-      "Some sit on islands only robot infantry flown in by Condor can take, and an island relay pays only while troops stand on it."
+      `让单位进入 ${U.radius} 格范围即可争夺控制权：四个单位约需 ${Math.round(100 / U.maxRate)} 秒从中立状态占领；从敌方手中夺取所需时间约为两倍。`,
+      `步兵小队的占领权重为 ${INFANTRY.captureWeight} 倍，飞机为 ${U.airWeight} 倍；采集车不计入。`,
+      `控制方每秒获得 ${U.income} 废料，获得周围 ${U.sight} 格视野，并为指挥官技能充能。`,
+      "部分中继站位于岛屿上，只能由神鹰运输机运送的机器人步兵占领；岛上中继站只有在有部队驻守时才会提供收入。"
     ]
   },
   "supply-crate": {
-    name: "Supply crate",
-    role: "Parachuted onto the battlefield in pairs: the first unit there takes it.",
-    tags: ["Neutral", "Announced to both sides"],
-    stats: [[mmss(D.first), "First"], [`${D.every}s`, "Every"], [`${D.warning}s`, "Warning"], [`${D.ttl}s`, "Lasts"]],
+    name: "补给箱",
+    role: "每次成对空投至战场，由最先抵达的单位领取。",
+    tags: ["中立", "双方可见通知"],
+    stats: [[mmss(D.first), "首次空投"], [`${D.every} 秒`, "空投间隔"], [`${D.warning} 秒`, "预警时间"], [`${D.ttl} 秒`, "存在时间"]],
     features: [
-      `The first drop lands at ${mmss(D.first)}, then one every ${D.every} s, announced to both sides ${D.warning} s ahead with a pillar of light where they'll land.`,
-      `Any unit but a harvester that comes within ${D.claimRadius} tiles claims it; unclaimed, it burns out after ${D.ttl} s.`,
-      `Inside: ${D.scrap} scrap, Veterans (+1 rank to the claimer and allies within ${D.veteranRadius} tiles), Field Repair (${Math.round(D.repairShare * 100)}% HP to your units within ${D.repairRadius}), +${D.charge} command charge, or a rare free Lancer.`
+      `首次空投时间为 ${mmss(D.first)}，之后每隔 ${D.every} 秒空投一次。双方会提前 ${D.warning} 秒收到通知，降落点会出现光柱。`,
+      `除采集车外，任何单位进入 ${D.claimRadius} 格范围都可领取；${D.ttl} 秒后未领取的补给箱会消失。`,
+      `补给内容包括：${D.scrap} 废料、老兵（领取者及 ${D.veteranRadius} 格内友军提升 1 级）、战地维修（${D.repairRadius} 格内己方单位恢复 ${Math.round(D.repairShare * 100)}% 生命值）、${D.charge} 点指挥官能量，或罕见的免费枪骑兵。`
     ]
   }
 };
@@ -272,55 +272,55 @@ export function siteCard(kind: SiteKind, { id = true } = {}): string {
 
 const BUILDING_FEATURES: Record<BuildingKind, string[]> = {
   hq: [
-    "Every side starts with one, and it can't be built: the heart of your base.",
-    `Builds Harvesters and takes their scrap, and salvages ${ECONOMY.hqTrickle} scrap a second on its own, so a broke side is never stuck.`,
-    "Its point-defence gun swats early drone raids. It can't hit ground units: leave those to real defences.",
-    "Lose it and every Goliath, and you lose the game."
+    "双方开局时各有一座，无法重新建造：这是基地的核心。",
+    `生产采集车并接收其运回的废料；即使没有采集车，也会自行回收每秒 ${ECONOMY.hqTrickle} 废料，避免经济完全停摆。`,
+    "近程防御炮可击退早期无人机袭击，但无法攻击地面单位，需要其他防御设施保护。",
+    "指挥部和己方所有巨像机甲全部被摧毁后，比赛失败。"
   ],
   "fab-plant": [
-    "The ground-vehicle factory: tanks, anti-air, artillery and hover tanks roll out of its hall.",
-    `Queue up to ${ECONOMY.maxQueue} at a time, and tap the map to set where they rally.`,
-    "Heavier models need a Tech Lab too."
+    "地面载具工厂：生产坦克、防空单位、火炮和悬浮坦克。",
+    `最多可同时排队生产 ${ECONOMY.maxQueue} 个单位；点击地图可设置集结点。`,
+    "重型单位还需要科技实验室。"
   ],
   airpad: [
-    "Launches every flying drone, from the Scout to the Condor dropship.",
-    `Queue up to ${ECONOMY.maxQueue} at a time, and tap the map to set where they rally.`,
-    "Aircraft ignore terrain, so an Airpad anywhere can strike everywhere."
+    "生产所有飞行单位，从侦察机到神鹰运输机。",
+    `最多可同时排队生产 ${ECONOMY.maxQueue} 个单位；点击地图可设置集结点。`,
+    "飞机不受地形阻挡，因此航空台建在哪里都能向各处发动攻击。"
   ],
   "assembly-bay": [
-    "Assembles robot infantry: Trooper Squads, Rocket Squads and Sniper Teams.",
-    "Squads are cheap, take cover in woods and capture Uplinks fastest.",
-    "An anchored Goliath trains infantry too, wherever it stands."
+    "组装机器人步兵：步兵小队、火箭小队和狙击小队。",
+    "小队造价低，可在树林中获得掩护，并能以最快速度占领通讯中继站。",
+    "巨像机甲锚定部署后，也能就地训练步兵。"
   ],
   "tech-lab": [
-    "Research, not production: it unlocks the heavier units at the other factories.",
-    "Needs a Fab Plant, an Airpad or an Assembly Bay first.",
-    "Lose it and those units can't be built again until you rebuild it."
+    "科技实验室不负责生产，而是解锁其他工厂中的重型单位。",
+    "需要先建造车辆工厂、航空台或组装厂。",
+    "失去科技实验室后，相关单位将无法继续生产，直到重新建造。"
   ],
   gantry: [
-    `Builds the Goliath, one at a time over ${UNITS.goliath.buildTime} s: the mech goes up on its cradle in stages, the crane swinging armour plates on.`,
-    "Needs every other factory and the Tech Lab. One per side.",
-    "The enemy can always see it, and the Goliath taking shape on it: expect them to come for it."
+    `生产巨像机甲，每次一台，耗时 ${UNITS.goliath.buildTime} 秒；机甲会在基座上逐步组装，吊机将装甲板安装到位。`,
+    "需要拥有其他所有工厂和科技实验室。每方限建一座。",
+    "敌方始终能看到组装架和正在成形的巨像，务必做好防御。"
   ],
   depot: [
-    "A forward drop-off: harvesters unload at the nearest one, so a Depot by a distant field cuts their trip.",
-    "Harvesters drop off at it just as at the HQ; it builds nothing.",
-    "Built near an anchored Goliath, an outpost Depot takes scrap anywhere on the map."
+    "前线卸货点：采集车会在最近的设施卸载资源，因此在远处资源区旁建造补给站可缩短往返路程。",
+    "采集车也可以像向指挥部一样在补给站卸货；补给站不生产单位。",
+    "在锚定的巨像机甲附近建造前哨补给站，即可在地图任何位置接收废料。"
   ],
   turret: [
-    "Autocannon defence that hits ground and air.",
-    `Mortars out-range it (${UNITS.mortar.range} tiles to its ${BUILDINGS.turret.range}): crack it with artillery, not tanks.`,
-    `Kinetic shells: weaker against heavy armour (×${DAMAGE_VS.kinetic.heavy}), so Mastodons shrug it off.`
+    "自动炮防御设施，可攻击地面和空中单位。",
+    `迫击炮射程更远（${UNITS.mortar.range} 格，对比炮塔的 ${BUILDINGS.turret.range} 格），用火炮攻破它，不要让坦克硬闯。`,
+    `炮弹为动能伤害，对重型装甲效果较弱（×${DAMAGE_VS.kinetic.heavy}），乳齿象重坦可以轻松承受。`
   ],
   "sam-site": [
-    `Long-range anti-air missiles, reaching ${BUILDINGS["sam-site"].range} tiles: further than any aircraft's weapon.`,
-    "Can't shoot at anything on the ground: tanks and artillery roll right past it.",
-    "Pair it with a Turret to cover both."
+    `远程防空导弹，射程达 ${BUILDINGS["sam-site"].range} 格，超过所有飞机武器的射程。`,
+    "无法攻击地面目标，坦克和火炮可以直接从旁通过。",
+    "与炮塔搭配部署即可同时覆盖空中和地面。"
   ],
   radar: [
-    `Sees ${BUILDINGS.radar.sight} tiles in every direction, the widest view in the game, its dish sweeping round.`,
-    "Watch for attacks coming through the fog, or spot the next field.",
-    "Unarmed and lightly built: easy to lose to a raid."
+    `可侦察周围 ${BUILDINGS.radar.sight} 格，是游戏中视野最广的建筑，雷达天线会持续旋转扫描。`,
+    "用于发现战争迷雾中的进攻，或寻找下一个资源区。",
+    "没有武装且结构脆弱，容易在突袭中被摧毁。"
   ]
 };
 
@@ -339,17 +339,19 @@ export function buildingCard(kind: BuildingKind, { id = true } = {}): string {
   const tags = [
     `<span class="tag">${b.size}×${b.size}</span>`,
     b.dropOff ? `<span class="tag">Scrap drop-off</span>` : "",
-    b.unique ? `<span class="tag">One per side</span>` : "",
-    b.alwaysVisible ? `<span class="tag">Always visible</span>` : "",
-    b.requires ? `<span class="tag tech">Needs ${b.requires.map((k) => BUILDINGS[k].name).join(" or ")}</span>` : "",
-    b.requiresAll ? `<span class="tag tech">Needs ${b.requiresAll.map((k) => BUILDINGS[k].name).join(", ")}</span>` : ""
+    b.dropOff ? `<span class="tag">资源卸载点</span>` : "",
+    b.unique ? `<span class="tag">每方限建一座</span>` : "",
+    b.alwaysVisible ? `<span class="tag">始终可见</span>` : "",
+    b.requires ? `<span class="tag tech">需要 ${b.requires.map((k) => BUILDINGS[k].name).join("或")}</span>` : "",
+    b.requiresAll ? `<span class="tag tech">需要 ${b.requiresAll.map((k) => BUILDINGS[k].name).join("、")}</span>` : ""
   ].join("");
   const armed = b.targets !== "none";
   const lists = [
     builds.length ? `<div class="beats"><h4>Builds</h4>${builds.map(U_NAME).join(", ")}</div>` : "",
-    unlocks.length ? `<div class="beats"><h4>Unlocks</h4>${unlocks.map(U_NAME).join(", ")}</div>` : "",
+    builds.length ? `<div class="beats"><h4>可生产</h4>${builds.map(U_NAME).join("、")}</div>` : "",
+    unlocks.length ? `<div class="beats"><h4>解锁单位</h4>${unlocks.map(U_NAME).join("、")}</div>` : "",
     b.requires || b.requiresAll
-      ? `<div class="fears"><h4>Needs</h4>${b.requires ? b.requires.map(B_NAME).join(" or ") : b.requiresAll!.map(B_NAME).join(", ")}</div>`
+      ? `<div class="fears"><h4>建造条件</h4>${b.requires ? b.requires.map(B_NAME).join("或") : b.requiresAll!.map(B_NAME).join("、")}</div>`
       : ""
   ].filter(Boolean);
   return `<article${id ? ` id="${kind}"` : ""}>
@@ -362,12 +364,13 @@ export function buildingCard(kind: BuildingKind, { id = true } = {}): string {
     </div>
     <div class="stats">
       ${stat(b.cost || "—", "Scrap")}
-      ${stat(b.hp, "HP")}
-      ${stat(b.sight, "Sight")}
-      ${stat(b.buildTime ? `${b.buildTime}s` : "—", "Build")}
-      ${armed ? stat(b.dps, "DPS") : ""}
-      ${armed ? stat(b.range, "Range") : ""}
-      ${armed ? stat(TARGETS[b.targets], "Hits") : ""}
+      ${stat(b.cost || "—", "废料")}
+      ${stat(b.hp, "生命值")}
+      ${stat(b.sight, "视野")}
+      ${stat(b.buildTime ? `${b.buildTime} 秒` : "—", "建造时间")}
+      ${armed ? stat(b.dps, "每秒伤害") : ""}
+      ${armed ? stat(b.range, "射程") : ""}
+      ${armed ? stat(TARGETS[b.targets], "攻击目标") : ""}
     </div>
     ${armed ? `<div class="weapon">${armedLine(b)}</div>` : ""}
     <ul class="features">${BUILDING_FEATURES[kind].map((f) => `<li>${f}</li>`).join("")}</ul>

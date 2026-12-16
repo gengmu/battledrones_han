@@ -57,12 +57,12 @@ export function replayPanel(feed: ReplayFeed, scene: GameScene): ReplayPanel {
     <div class="rp-bar">
       <div class="rp-vs${sides.length > 2 ? " multi" : ""}">${vs} · ${esc(r.map)} seed ${esc(String(r.seed))}</div>
       <span class="rp-time"></span>
-      <input type="range" min="0" step="1" value="0" aria-label="Seek">
-      <button data-jump="-300" title="Back 30 s">−30s</button><button data-jump="300" title="Forward 30 s">+30s</button>
-      <button data-fog="off" title="The whole battlefield">All</button>${sides
-        .map((f) => `<button data-fog="${f}" title="Through ${f}'s eyes">${SIDE_NAME[f]}'s eyes</button>`)
+      <input type="range" min="0" step="1" value="0" aria-label="跳转进度">
+      <button data-jump="-300" title="后退 30 秒">−30秒</button><button data-jump="300" title="前进 30 秒">+30秒</button>
+      <button data-fog="off" title="显示整个战场">全部</button>${sides
+        .map((f) => `<button data-fog="${f}" title="以${SIDE_NAME[f]}视角观看">${SIDE_NAME[f]}视角</button>`)
         .join("")}
-      <button data-notes title="Orders and notes">Notes</button>
+      <button data-notes title="命令与备注">记录</button>
     </div>
     <div class="rp-status" hidden></div>
     <div class="rp-warn" hidden></div>
@@ -100,8 +100,8 @@ export function replayPanel(feed: ReplayFeed, scene: GameScene): ReplayPanel {
     // the latest round this side actually played, at or before the one on screen
     let l = null;
     for (let k = round; k >= 0 && !l; k--) l = feed.logFor(k, side);
-    if (!l) return `<h4 class="${side}">${side}</h4><pre>(nothing yet)</pre>`;
-    const orders = l.orders.length ? l.orders.map((o) => JSON.stringify(o)).join("\n") : "(no orders)";
+    if (!l) return `<h4 class="${side}">${side}</h4><pre>暂无记录</pre>`;
+    const orders = l.orders.length ? l.orders.map((o) => JSON.stringify(o)).join("\n") : "没有下达命令";
     return (
       `<h4 class="${side}">${side} · round ${l.round}${l.round !== round ? " (waiting since)" : ""}${l.ended && l.ended !== "end_round" ? ` · ${esc(l.ended)}` : ""}</h4>` +
       (l.radio ? `<div class="rp-radio">“${esc(l.radio)}”</div>` : "") +

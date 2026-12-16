@@ -153,7 +153,7 @@ export function mountAwareness(root: HTMLElement, h: AwarenessUiHooks): Awarenes
   const meter = document.createElement("div");
   meter.className = "bmeter";
   meter.hidden = true;
-  meter.innerHTML = `<span class="bm-side bm-own">${h.spectator ? "B" : "You"}</span><span class="bm-bar"><i class="bm-fill"></i><i class="bm-knob"></i></span><span class="bm-side bm-foe">${h.spectator ? "R" : "Foe"}</span><span class="bm-tp"></span>`;
+  meter.innerHTML = `<span class="bm-side bm-own">${h.spectator ? "蓝" : "我方"}</span><span class="bm-bar"><i class="bm-fill"></i><i class="bm-knob"></i></span><span class="bm-side bm-foe">${h.spectator ? "红" : "敌方"}</span><span class="bm-tp"></span>`;
   root.querySelector(".topbar")?.appendChild(meter);
   const fill = meter.querySelector<HTMLElement>(".bm-fill")!;
   const knob = meter.querySelector<HTMLElement>(".bm-knob")!;
@@ -179,7 +179,7 @@ export function mountAwareness(root: HTMLElement, h: AwarenessUiHooks): Awarenes
   // ------------------------------------------------------------- jump ---
   const jump = document.createElement("button");
   jump.className = "zb jump";
-  jump.title = "Jump to the action (J)";
+  jump.title = "跳转到战斗现场（J）";
   jump.innerHTML = `<span class="ji">⚡</span><span class="jdot" hidden></span>`;
   root.querySelector(".zoombtns")?.appendChild(jump);
   jump.addEventListener("click", () => h.onJump());

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070a10" />
-    <title>Battle Drones — Radio Probe</title>
+    <title>战斗无人机 — 无线电链路测试</title>
     <link rel="icon" href="./icons/icon-192.png" />
     <style>
       :root {
@@ -102,64 +102,60 @@
   <body>
     <main>
       <header>
-        <h1>Radio Probe</h1>
+        <h1>无线电链路测试</h1>
         <p class="dim">
-          Measures how well two phones can talk to each other through their speakers and
-          microphones: signal strength in each 1 kHz band from 1 to 21 kHz, real error rates for
-          multi-tone DBPSK/DQPSK, the room's echo, each phone's own harmonics at its own
-          microphone, clock drift and audio latency. It's the first step towards
-          <a href="./">Battle Drones</a> multiplayer over sound.
+          测试两部手机通过扬声器和麦克风互相通信的效果：测量 1–21 kHz 各频段（间隔 1 kHz）的信号强度、多音 DBPSK/DQPSK 的实际错误率、房间回声、设备自身谐波、时钟漂移和音频延迟。这是通过声音进行<a href="./">战斗无人机</a>联机的前置测试。
         </p>
       </header>
 
       <section class="card" id="setup">
-        <h2>This phone</h2>
+        <h2>本机设置</h2>
         <div class="row">
-          <label class="field">Name it (shows in the results)
+          <label class="field">设备名称（显示在测试结果中）
             <input type="text" id="device" autocomplete="off" />
           </label>
         </div>
-        <h3>Distance between the phones</h3>
+        <h3>两部手机的距离</h3>
         <div class="chips" id="distance"></div>
         <div class="row" style="margin-top: 10px">
-          <label class="field">Notes (room, orientation, noise…)
-            <input type="text" id="notes" autocomplete="off" placeholder="e.g. kitchen table, bottom edges facing" />
+          <label class="field">备注（房间、摆放方向、噪声等）
+            <input type="text" id="notes" autocomplete="off" placeholder="例如：厨房桌面，手机底边相对" />
           </label>
         </div>
         <details style="margin-top: 12px" id="settings">
-          <summary>Audio settings</summary>
-          <h3>Microphone processing</h3>
+          <summary>音频设置</summary>
+          <h3>麦克风处理模式</h3>
           <div class="chips" id="micmode"></div>
           <p class="small dim" id="micmode-help"></p>
-          <h3>Microphone while sending</h3>
+          <h3>发送时使用麦克风</h3>
           <div class="chips" id="micsend"></div>
-          <p class="small dim">Off sends from the loudspeaker without opening the microphone, to compare iPhone output routing.</p>
+          <p class="small dim">关闭后将仅通过扬声器发送，不启用麦克风，可用于比较 iPhone 的音频输出路径。</p>
           <div id="session-wrap">
-            <h3>iOS audio session</h3>
+            <h3>iOS 音频会话</h3>
             <div class="chips" id="session"></div>
-            <p class="small dim">Sets <code>navigator.audioSession.type</code> before the microphone opens. Auto uses play-and-record with the microphone and playback without.</p>
+            <p class="small dim">在启用麦克风前设置 <code>navigator.audioSession.type</code>。自动模式会在使用麦克风时选择录放音模式，否则使用播放模式。</p>
           </div>
-          <h3>Output level <span id="level-val"></span></h3>
+          <h3>输出电平 <span id="level-val"></span></h3>
           <input type="range" id="level" min="-24" max="0" step="1" />
-          <p class="small dim">Digital level of the probe. Set the phone's own volume to about 75%: most phones distort above that.</p>
+          <p class="small dim">测试信号的数字电平。建议将手机音量设为约 75%，大多数手机超过该音量后会出现失真。</p>
         </details>
       </section>
 
       <section class="card">
         <div class="row">
-          <button class="big" id="btn-listen">Listen<small>this phone receives</small></button>
-          <button class="big" id="btn-send">Send probe<small>13 s of test tones</small></button>
+          <button class="big" id="btn-listen">开始接收<small>本机接收测试信号</small></button>
+          <button class="big" id="btn-send">发送测试信号<small>13 秒测试音</small></button>
         </div>
         <div class="row" style="margin-top: 8px">
-          <button class="plain" id="btn-latency">Latency test (one phone)</button>
-          <button class="plain" id="btn-stop" disabled>Stop</button>
+          <button class="plain" id="btn-latency">延迟测试（单机）</button>
+          <button class="plain" id="btn-stop" disabled>停止</button>
         </div>
         <div style="margin-top: 12px">
-          <div id="status">Ready</div>
-          <div id="substatus">Tap Listen on one phone, then Send probe on the other.</div>
+          <div id="status">就绪</div>
+          <div id="substatus">在一部手机上点击“开始接收”，再用另一部手机点击“发送测试信号”。</div>
           <div class="meter" style="margin-top: 8px"><div id="progress"></div></div>
-          <canvas id="live" height="70" style="margin-top: 8px" aria-label="Live microphone spectrum"></canvas>
-          <div class="small dim" id="live-label">Microphone level: —</div>
+          <canvas id="live" height="70" style="margin-top: 8px" aria-label="实时麦克风频谱"></canvas>
+          <div class="small dim" id="live-label">麦克风电平：—</div>
         </div>
       </section>
 
@@ -172,37 +168,31 @@
       </section>
 
       <section class="card">
-        <h2>Runs</h2>
+        <h2>测试记录</h2>
         <div class="row" style="margin-bottom: 8px">
-          <button class="plain" id="btn-copy-all">Copy all results</button>
-          <button class="plain" id="btn-clear">Clear</button>
+          <button class="plain" id="btn-copy-all">复制全部结果</button>
+          <button class="plain" id="btn-clear">清除记录</button>
         </div>
-        <div class="runs" id="runs"><p class="small dim">No runs yet.</p></div>
+        <div class="runs" id="runs"><p class="small dim">尚无测试记录。</p></div>
         <textarea id="copy-fallback" hidden readonly></textarea>
       </section>
 
       <section class="card">
-        <h2>How to test</h2>
+        <h2>测试步骤</h2>
         <ol class="small">
-          <li>Open this page on both phones. Set both to about 75% volume. On an iPhone, turn the silent switch off.</li>
-          <li>Lay the phones flat on a table 30 cm apart, bottom edges facing. Pick the distance above on both.</li>
-          <li>On phone A tap <b>Listen</b>, then on phone B tap <b>Send probe</b>. Keep quiet for 15 seconds.</li>
-          <li>Swap: B listens, A sends. Each phone now has a send run and a listen run, which unlocks the full-duplex check.</li>
-          <li>Repeat at 10 cm and 60 cm, and once with people talking or music playing.</li>
-          <li>On an iPhone, repeat its send with <i>Microphone while sending: off</i>, and its send and listen with <i>Microphone processing: Voice</i>.</li>
-          <li>Run the <b>Latency test</b> on each phone.</li>
-          <li>Tap <b>Copy all results</b> on each phone and paste them into the chat. <b>WAV</b> downloads keep the raw audio for offline modem work.</li>
+          <li>在两部手机上都打开此页面，并将音量设为约 75%。iPhone 请关闭静音开关。</li>
+          <li>将手机平放在桌面上，相距 30 厘米，底边相对；两部手机都选择上方对应的距离。</li>
+          <li>在 A 手机上点击<b>开始接收</b>，再在 B 手机上点击<b>发送测试信号</b>，保持安静 15 秒。</li>
+          <li>交换操作：B 接收，A 发送。每部手机都完成一次发送和接收后，即可进行全双工检查。</li>
+          <li>分别在 10 厘米和 60 厘米处重复测试，并在人声或音乐播放时再测试一次。</li>
+          <li>iPhone 用户请额外测试关闭<b>发送时使用麦克风</b>的情况，并以<b>语音</b>模式测试麦克风处理。</li>
+          <li>在每部手机上运行一次<b>延迟测试</b>。</li>
+          <li>在两部手机上点击<b>复制全部结果</b>并粘贴到对话中。下载的 <b>WAV</b> 文件包含原始音频，可用于离线调制解调器分析。</li>
         </ol>
         <details style="margin-top: 10px">
-          <summary>What the probe plays</summary>
+          <summary>测试信号内容</summary>
           <p class="small dim">
-            A 250 ms chirp (1.2–7.5 kHz), half a second of quiet for the noise floor, then twenty
-            1 kHz bands from 1 to 21 kHz. Each band is 16 OFDM symbols (21.3 ms plus a 5.3 ms cyclic
-            prefix, tones every 46.875 Hz) carrying known DQPSK data, so the listener counts real
-            decision errors. A second chirp ends the sequence; the gap between the two gives the clock
-            offset between the phones. The sender records itself, which shows its own harmonics at its
-            own microphone and its loopback latency. Error rates are raw, before any error correction:
-            a rate-½ convolutional code with soft decoding copes with a few percent.
+            首先播放 250 毫秒扫频音（1.2–7.5 kHz），静默半秒用于测量噪声底，随后依次测试 1–21 kHz 的 20 个频段。每个频段包含 16 个 OFDM 符号（21.3 毫秒，另加 5.3 毫秒循环前缀，子载波间隔 46.875 Hz），发送已知 DQPSK 数据以统计实际判决错误。序列以第二个扫频音结束，两次扫频音的间隔用于测量手机间时钟偏差。发送端也会录制自身信号，用于观察麦克风中的自身谐波及回环延迟。错误率为纠错前原始值；软判决解码的 1/2 码率卷积码可纠正少量错误。
           </p>
         </details>
       </section>
@@ -889,7 +879,7 @@
         function guessDevice() {
           const ua = navigator.userAgent;
           let m;
-          let name = "This phone";
+          let name = "本机";
           if ((m = /iPhone OS (\d+)_(\d+)/.exec(ua))) name = `iPhone, iOS ${m[1]}.${m[2]}`;
           else if ((m = /OS (\d+)_(\d+).*like Mac OS X/.exec(ua)) && /iPad/.test(ua)) name = `iPad, iOS ${m[1]}.${m[2]}`;
           else if ((m = /Android (\d+(?:\.\d+)?); ([^;)]+)/.exec(ua))) name = m[2].trim() === "K" ? `Android ${m[1]}` : `${m[2].trim()}, Android ${m[1]}`;
@@ -1172,14 +1162,14 @@ registerProcessor('probe-capture', ProbeCapture);`;
         const frame = () => new Promise((r) => setTimeout(r, 30));
 
         function segmentAt(t) {
-          if (t < C.T_S1) return "Starting…";
-          if (t < C.T_S1 + C.CHIRP.dur) return "Start chirp";
-          if (t < C.T_BANDS) return "Quiet: the listener measures the noise floor";
+          if (t < C.T_S1) return "正在启动……";
+          if (t < C.T_S1 + C.CHIRP.dur) return "起始扫频音";
+          if (t < C.T_BANDS) return "静音：测量噪声底";
           const b = Math.floor((t - C.T_BANDS) / C.BAND_PERIOD);
-          if (b < C.BANDS.length) return `Band ${C.BANDS[b].label} (${b + 1} of ${C.BANDS.length})`;
-          if (t < C.T_S2) return "Nearly done";
-          if (t < C.T_S2 + C.CHIRP.dur) return "End chirp";
-          return "Echo tail";
+          if (b < C.BANDS.length) return `频段 ${C.BANDS[b].label}（${b + 1}/${C.BANDS.length}）`;
+          if (t < C.T_S2) return "即将完成";
+          if (t < C.T_S2 + C.CHIRP.dur) return "结束扫频音";
+          return "回声尾音";
         }
 
         function begin(kind, rig) {
@@ -1201,7 +1191,7 @@ registerProcessor('probe-capture', ProbeCapture);`;
         async function fail(rig, err) {
           await rig.close();
           end();
-          status("Couldn't start", err && err.name === "NotAllowedError" ? "Microphone permission was refused. Allow it in the browser's site settings and try again." : String((err && err.message) || err));
+          status("无法启动", err && err.name === "NotAllowedError" ? "麦克风权限被拒绝。请在浏览器网站设置中允许使用麦克风，然后重试。" : String((err && err.message) || err));
         }
         function status(main, sub = "") {
           $("#status").textContent = main;
@@ -1224,7 +1214,7 @@ registerProcessor('probe-capture', ProbeCapture);`;
         async function runListen() {
           const rig = new Rig();
           begin("listen", rig);
-          status("Starting the microphone…");
+          status("正在启动麦克风……");
           try {
             await rig.open({ mic: true, micMode: prefs.micMode, session: prefs.session });
           } catch (e) {
@@ -1240,15 +1230,15 @@ registerProcessor('probe-capture', ProbeCapture);`;
             if (pair) {
               if (doneAt === null) doneAt = pair.b.pos + 1.2 * sr;
               progress(1);
-              status("Received the probe", "Finishing…");
+              status("已收到测试信号", "正在收尾……");
               return rig.total >= doneAt;
             }
             const s = det.strongest;
             if (s && s.coef > 0.3 && (rig.total - s.pos) / sr < C.T_S2 - C.T_S1 + 3) {
               const into = (rig.total - s.pos) / sr;
               progress(into / (C.T_S2 - C.T_S1 + 1.2));
-              status("Receiving", `${segmentAt(into + C.T_S1)}`);
-            } else status("Listening", `Now tap Send probe on the other phone · ${secs.toFixed(0)} s`);
+              status("正在接收", `${segmentAt(into + C.T_S1)}`);
+            } else status("监听中", `现在请在另一部手机上发送测试信号 · ${secs.toFixed(0)} 秒`);
             return secs > 120;
           }, 300);
           const pair = det.pair;
@@ -1258,7 +1248,7 @@ registerProcessor('probe-capture', ProbeCapture);`;
           const info = rig.info();
           const health = rig.health();
           await rig.close();
-          status("Analysing…");
+          status("正在分析……");
           await frame();
           const res = C.analyze(x, sr, { role: "listen" });
           finish("listen", res, info, health, x, sr);
@@ -1268,7 +1258,7 @@ registerProcessor('probe-capture', ProbeCapture);`;
           const rig = new Rig();
           const mic = prefs.micOnSend;
           begin("send", rig);
-          status("Starting…");
+          status("正在启动……");
           try {
             await rig.open({ mic, micMode: prefs.micMode, session: prefs.session });
           } catch (e) {
@@ -1283,8 +1273,8 @@ registerProcessor('probe-capture', ProbeCapture);`;
             const t = rig.ctx.currentTime - tStart;
             progress(t / C.T_END);
             const secs = (performance.now() - wall) / 1000;
-            if (secs > 2 && rig.ctx.state !== "running") status("Audio didn't start", "Tap Stop and try again.");
-            else status("Sending", segmentAt(t));
+            if (secs > 2 && rig.ctx.state !== "running") status("音频未启动", "点击“停止”后重试。" );
+            else status("发送中", segmentAt(t));
             return t > C.T_END + 0.35 || secs > C.T_END + 8;
           }, 100);
           const x = mic ? rig.range(0, rig.total) : null;
@@ -1292,8 +1282,8 @@ registerProcessor('probe-capture', ProbeCapture);`;
           const info = rig.info();
           const health = rig.health();
           await rig.close();
-          if (!mic) return finish("send", { found: false, micOff: true, why: "Sent with the microphone off, so there's nothing to analyse on this phone." }, info, health, null, sr);
-          status("Analysing…");
+          if (!mic) return finish("send", { found: false, micOff: true, why: "发送时麦克风处于关闭状态，因此本机没有可分析的录音。" }, info, health, null, sr);
+          status("正在分析……");
           await frame();
           const res = C.analyze(x, sr, { role: "send", timeAt, tStart });
           finish("send", res, info, health, x, sr);
@@ -1302,7 +1292,7 @@ registerProcessor('probe-capture', ProbeCapture);`;
         async function runLatency() {
           const rig = new Rig();
           begin("latency", rig);
-          status("Starting the microphone…");
+          status("正在启动麦克风……");
           try {
             await rig.open({ mic: true, micMode: prefs.micMode, session: prefs.session });
           } catch (e) {
@@ -1315,7 +1305,7 @@ registerProcessor('probe-capture', ProbeCapture);`;
           await until(() => {
             const t = rig.ctx.currentTime - tStart;
             progress(t / C.CLICK_END);
-            status("Measuring latency", "Eight chirps from this phone to itself");
+            status("正在测量延迟", "本机向自身发送八次扫频音");
             return t > C.CLICK_END + 0.3 || (performance.now() - wall) / 1000 > C.CLICK_END + 6;
           }, 100);
           const x = rig.range(0, rig.total);
@@ -1638,8 +1628,8 @@ registerProcessor('probe-capture', ProbeCapture);`;
             g.textAlign = "right";
             g.fillText(`${Math.round(f1 / 1000)} kHz`, w, h - 2);
             const lvl = 10 * Math.log10(e / N + 1e-14);
-            $("#live-label").textContent = `Microphone level: ${lvl.toFixed(0)} dBFS`;
-          } else if (rig && rig.ctx && !rig.stream) $("#live-label").textContent = "Microphone off";
+            $("#live-label").textContent = `麦克风电平：${lvl.toFixed(0)} dBFS`;
+            } else if (rig && rig.ctx && !rig.stream) $("#live-label").textContent = "麦克风已关闭";
           current.raf = requestAnimationFrame(live);
         }
 
@@ -1656,18 +1646,18 @@ registerProcessor('probe-capture', ProbeCapture);`;
           return e;
         }
         const tile = (value, label) => h("div", { class: "tile" }, h("b", { text: value }), h("span", { text: label }));
-        const KIND = { listen: "Listen", send: "Send", latency: "Latency test" };
-        const MICMODE = { raw: "Raw", voice: "Voice", ec: "Echo cancellation only" };
+        const KIND = { listen: "接收测试", send: "发送测试", latency: "延迟测试" };
+        const MICMODE = { raw: "原始", voice: "语音", ec: "仅回声消除" };
         const when = (iso) => new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
         function summaryLine(run) {
           const r = run.result;
-          if (run.kind === "latency") return r.heard ? `${r.mean.toFixed(0)} ms round trip` : "no chirps heard";
-          if (!r.found) return r.micOff ? "sent, microphone off" : "probe not heard";
-          if (run.kind === "send") return `latency ${r.latency[0].toFixed(0)} ms · own spill measured`;
+          if (run.kind === "latency") return r.heard ? `往返 ${r.mean.toFixed(0)} 毫秒` : "未检测到扫频音";
+          if (!r.found) return r.micOff ? "已发送，麦克风关闭" : "未检测到测试信号";
+          if (run.kind === "send") return `延迟 ${r.latency[0].toFixed(0)} 毫秒 · 已测量本机串音`;
           const fast = r.bands.filter((b) => verdict(b) === "fast").length;
           const slow = r.bands.filter((b) => verdict(b) === "slow").length;
-          return `${fast} fast + ${slow} slow bands · ${fmtPpm(r.ppm)}`;
+          return `${fast} 个快速频段 + ${slow} 个慢速频段 · ${fmtPpm(r.ppm)}`;
         }
 
         function show(id) {
@@ -1683,18 +1673,18 @@ registerProcessor('probe-capture', ProbeCapture);`;
           const r = run.result;
           const set = run.settings;
           box.append(
-            h("h2", { text: `${KIND[run.kind]} · ${run.device || "this phone"} · ${when(run.at)}` }),
-            h("p", { class: "small dim", text: [run.distance, `mic ${MICMODE[set.micMode] || set.micMode}`, run.kind === "send" && !set.micOnSend ? "mic off while sending" : null, `level ${set.levelDb} dB`, `${run.audio.rate} Hz`, run.audio.session ? `session ${run.audio.session}` : null, run.notes || null].filter(Boolean).join(" · ") })
+            h("h2", { text: `${KIND[run.kind]} · ${run.device || "本机"} · ${when(run.at)}` }),
+            h("p", { class: "small dim", text: [run.distance, `麦克风：${MICMODE[set.micMode] || set.micMode}`, run.kind === "send" && !set.micOnSend ? "发送时麦克风关闭" : null, `电平 ${set.levelDb} dB`, `${run.audio.rate} Hz`, run.audio.session ? `会话 ${run.audio.session}` : null, run.notes || null].filter(Boolean).join(" · ") })
           );
           const tiles = h("div", { class: "tiles", style: "margin-top:10px" });
           box.append(tiles);
           if (run.kind === "latency") {
             if (r.heard) {
-              tiles.append(tile(`${r.mean.toFixed(0)} ms`, `round trip, mean of ${r.heard}/${r.of}`), tile(`${r.min.toFixed(0)}–${r.max.toFixed(0)} ms`, "fastest–slowest"), tile(`±${r.sd.toFixed(1)} ms`, "jitter (sd)"));
-            } else box.append(h("p", { class: "warnbox", text: "None of the chirps came back to the microphone. Is the volume up?" }));
-            if (run.audio.outputLatency != null || run.audio.baseLatency != null) tiles.append(tile(`${(run.audio.outputLatency ?? 0).toFixed(0)} / ${(run.audio.baseLatency ?? 0).toFixed(0)} ms`, "browser's output / base latency"));
+              tiles.append(tile(`${r.mean.toFixed(0)} 毫秒`, `${r.heard}/${r.of} 次往返平均值`), tile(`${r.min.toFixed(0)}–${r.max.toFixed(0)} 毫秒`, "最快–最慢"), tile(`±${r.sd.toFixed(1)} 毫秒`, "抖动（标准差）"));
+            } else box.append(h("p", { class: "warnbox", text: "麦克风没有收到返回的扫频音。请确认音量是否已调高。" }));
+            if (run.audio.outputLatency != null || run.audio.baseLatency != null) tiles.append(tile(`${(run.audio.outputLatency ?? 0).toFixed(0)} / ${(run.audio.baseLatency ?? 0).toFixed(0)} 毫秒`, "浏览器输出延迟 / 基础延迟"));
           } else if (!r.found) {
-            box.append(h("p", { class: "warnbox", text: r.micOff ? r.why : `${r.why} Was the other phone sending at the same time? Try the volume up, the phones closer, and on an iPhone the silent switch off.` }));
+            box.append(h("p", { class: "warnbox", text: r.micOff ? r.why : `${r.why} 请确认另一部手机是否同时发送信号；也可调高音量、缩短手机间距，并在 iPhone 上关闭静音开关。` }));
           } else if (run.kind === "listen") {
             const fast = C.BANDS.filter((_, i) => verdict(r.bands[i]) === "fast");
             const slow = C.BANDS.filter((_, i) => verdict(r.bands[i]) === "slow");
@@ -1782,7 +1772,7 @@ registerProcessor('probe-capture', ProbeCapture);`;
           const box = $("#runs");
           box.replaceChildren();
           if (!runs.length) {
-            box.append(h("p", { class: "small dim", text: "No runs yet." }));
+            box.append(h("p", { class: "small dim", text: "尚无测试记录。" }));
             return;
           }
           for (const run of [...runs].reverse())
@@ -1805,9 +1795,9 @@ registerProcessor('probe-capture', ProbeCapture);`;
           const latest = (kind, mode) => [...runs].reverse().find((r) => r.kind === kind && r.result.found && (!mode || r.settings.micMode === mode));
           const listen = latest("listen");
           const send = listen && latest("send", listen.settings.micMode);
-          box.append(h("h2", { text: "Full duplex on this phone" }));
+          box.append(h("h2", { text: "本机全双工能力" }));
           if (!listen || !send) {
-            box.append(h("p", { class: "small dim", text: "Do one Listen and one Send (with the microphone on, same microphone setting) on this phone to see which pairs of bands it could listen and send on at the same time." }));
+            box.append(h("p", { class: "small dim", text: "在本机分别完成一次接收和发送测试（发送时开启麦克风，并使用相同的麦克风设置），即可查看哪些频段组合能同时收发。" }));
             return;
           }
           const d = C.duplex(listen.result, send.result);
@@ -1920,7 +1910,7 @@ registerProcessor('probe-capture', ProbeCapture);`;
             copy(JSON.stringify({ probe: `battledrones radio-probe v${C.VERSION}`, page: location.href, runs: runs.map(exportRun) }));
           });
           $("#btn-clear").addEventListener("click", () => {
-            if (!runs.length || !confirm(`Delete all ${runs.length} runs from this phone?`)) return;
+            if (!runs.length || !confirm(`确定删除本机的全部 ${runs.length} 条测试记录吗？`)) return;
             runs = [];
             audioById.clear();
             save();
@@ -1948,7 +1938,7 @@ registerProcessor('probe-capture', ProbeCapture);`;
                 }
               })
               .catch(() => {});
-          if (!window.isSecureContext) status("Needs HTTPS", "Browsers only allow the microphone on https:// pages (or localhost).");
+          if (!window.isSecureContext) status("需要 HTTPS", "浏览器只允许在 HTTPS 页面（或 localhost）中使用麦克风。");
           const last = runs[runs.length - 1];
           show(last ? last.id : null);
         }

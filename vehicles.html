@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070a10" />
-    <title>Battle Drones — Vehicles</title>
+    <title>战斗无人机 — 单位图鉴</title>
     <link rel="icon" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <style>
@@ -93,20 +93,18 @@
   <body>
     <main>
       <header>
-        <h1>Battle Drones — Vehicles</h1>
+        <h1>战斗无人机 — 单位图鉴</h1>
         <p>
-          Every unit you can field — vehicles, robot infantry, aircraft and the Goliath walking mech — what it
-          does and what it's good against. Stats are read live from the game's balance tables. <a href="./">Back to the game</a> ·
-          <a href="./models.html">3D models</a>
+          查看所有可部署单位，包括载具、机器人步兵、飞行单位和巨像机甲的用途与克制关系。数据直接读取游戏平衡配置。<a href="./">返回游戏</a> ·
+          <a href="./models.html">3D 模型</a>
         </p>
         <nav id="nav"></nav>
       </header>
       <div id="units"></div>
-      <h2 class="group">Damage vs armour</h2>
+      <h2 class="group">伤害类型与护甲</h2>
       <div class="dmgwrap" id="damage"></div>
       <footer>
-        Damage is per second against a matching armour class; ranks add +15% damage each and rank 3 self-repairs.
-        Ground units in woods take 30% less damage; infantry squads in woods take half.
+        表中数值为对应护甲类型受到的伤害倍率；每级军衔增加 15% 伤害，三级单位会自我维修。地面单位在树林中受到的伤害减少 30%，步兵小队受到的伤害减半。
       </footer>
     </main>
     <script type="module" src="/src/vehicles.ts"></script>

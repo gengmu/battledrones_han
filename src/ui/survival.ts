@@ -120,15 +120,15 @@ export function createSurvivalHud(
     const diff = DIFF_LABEL[s.difficulty] ?? s.difficulty;
     const r = finishRun(w, w.mapId, s.difficulty, !opts.spectator);
     const st = w.factions[s.defender].stats;
-    const title = opts.spectator ? "OVERRUN" : r.isNew ? "NEW RECORD!" : "OVERRUN";
+    const title = opts.spectator ? "防线失守" : r.isNew ? "新纪录！" : "防线失守";
     const bestLine = opts.spectator
-      ? `<p class="ls-best">The AI held for ${r.waves} wave${r.waves === 1 ? "" : "s"}</p>`
+      ? `<p class="ls-best">AI 坚守了 ${r.waves} 波</p>`
       : r.isNew
-        ? `<p class="ls-best new">🏆 New best${r.prevBest > 0 ? ` — beat ${r.prevBest}` : ""}</p>`
-        : `<p class="ls-best">Best ${r.best} · ${r.best - r.waves > 0 ? `${r.best - r.waves} short` : "tied your best"}</p>`;
+        ? `<p class="ls-best new">🏆 新纪录${r.prevBest > 0 ? `，超过此前 ${r.prevBest} 波` : ""}</p>`
+        : `<p class="ls-best">最佳 ${r.best} 波 · ${r.best - r.waves > 0 ? `还差 ${r.best - r.waves} 波` : "追平最佳纪录"}</p>`;
     // the defender's hero of the run, fallen or standing
     const hero = chronicleOf(w).mvp()[s.defender];
-    const mvp = hero ? `<div class="aar-mvps">${mvpCard(w, hero, opts.spectator ? "AI's MVP" : "Your MVP", "main")}</div>` : "";
+    const mvp = hero ? `<div class="aar-mvps">${mvpCard(w, hero, opts.spectator ? "AI 最佳单位" : "我方最佳单位", "main")}</div>` : "";
     // career: XP for the waves held, Last Stand medals (ui/career.ts)
     const settled = opts.spectator ? null : settlementOf(w);
     const career = settled ? `<div class="ls-career">${careerBlockHtml(settled, "")}</div>` : "";
@@ -136,20 +136,20 @@ export function createSurvivalHud(
     endEl.innerHTML = `
       <div class="panel laststand-end${r.isNew ? " record" : ""}">
         <h1 class="${r.isNew ? "record" : "lose"}">${title}</h1>
-        <p class="time">Last Stand · ${mapName} · ${diff} · ${fmtSecs(secs)}</p>
-        <div class="ls-score"><b>${r.waves}</b><span>wave${r.waves === 1 ? "" : "s"} survived</span></div>
+        <p class="time">最后防线 · ${mapName} · ${diff} · ${fmtSecs(secs)}</p>
+        <div class="ls-score"><b>${r.waves}</b><span>波已坚守</span></div>
         ${bestLine}
         ${mvp}
         ${career}
         <table>
-          <tr><td>Enemies destroyed</td><td>${st.unitsKilled}</td></tr>
-          <tr><td>Units lost</td><td>${st.unitsLost}</td></tr>
-          <tr><td>Buildings lost</td><td>${st.buildingsLost}</td></tr>
-          <tr><td>Scrap harvested</td><td>${Math.floor(st.scrapHarvested)}</td></tr>
-          <tr><td>Wave bonuses</td><td>${Math.floor(s.bonusEarned)}</td></tr>
+          <tr><td>击毁敌军</td><td>${st.unitsKilled}</td></tr>
+          <tr><td>损失单位</td><td>${st.unitsLost}</td></tr>
+          <tr><td>损失建筑</td><td>${st.buildingsLost}</td></tr>
+          <tr><td>采集废料</td><td>${Math.floor(st.scrapHarvested)}</td></tr>
+          <tr><td>波次奖励</td><td>${Math.floor(s.bonusEarned)}</td></tr>
         </table>
-        <button id="again" class="cta">${opts.spectator ? "▶ Your turn" : "↻ Try again"}</button>
-        <button id="menu" class="cta alt">Main menu</button>
+        <button id="again" class="cta">${opts.spectator ? "▶ 轮到你了" : "↻ 再试一次"}</button>
+        <button id="menu" class="cta alt">返回主菜单</button>
       </div>`;
     endEl.querySelector("#again")!.addEventListener("click", onAgain);
     endEl.querySelector("#menu")!.addEventListener("click", onMenu);
@@ -159,7 +159,7 @@ export function createSurvivalHud(
 
   function pauseLine(): string {
     const diff = DIFF_LABEL[s.difficulty] ?? s.difficulty;
-    return `Last Stand · ${diff}${best ? ` · best ${best.best} waves` : ""}`;
+    return `最后防线 · ${diff}${best ? ` · 最佳 ${best.best} 波` : ""}`;
   }
 
   update();

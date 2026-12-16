@@ -66,11 +66,11 @@ const DEFENCES = (Object.keys(COUNTERS) as (UnitKind | BuildingKind)[]).filter((
 
 /** One-time tips offered when the selection calls for them (CommandUi.update). */
 const SELECTION_HINTS: [string, string][] = [
-  ["squads", "Squads: hold 1, 2 or 3 to save the selected units. Tap it to select them, double-tap to fly there."],
-  ["infantry", "Infantry cross woods at full speed and take half damage there. Keep them clear of Mastodons: they get crushed."],
-  ["condor", "Condor: select squads, then tap the Condor to load them. Long-press the map (or tap an island) to fly there and drop them, or tap ⇣ Unload."],
-  ["goliath", `⚓ Anchor (G) to take scrap, train squads and build within ${GOLIATH.buildRing} tiles. Pack up to move.`],
-  ["lift", "Two empty Condors lift a Goliath: tap your Goliath to hook on, then long-press where to set it down."]
+  ["squads", "小队：长按 1、2 或 3 保存当前选中单位；点击重新选择，双击将镜头移至小队位置。"],
+  ["infantry", "步兵穿越树林不会减速，在树林中受到的伤害减半。注意避开乳齿象重坦，以免被碾压。"],
+  ["condor", "神鹰运输机：选择步兵小队后点击运输机即可登机。长按地图（或点击岛屿）飞往目标并空投，或点击 ⇣ 卸载。"],
+  ["goliath", `⚓ 按 G 锚定巨像，可交付废料、训练小队，并在 ${GOLIATH.buildRing} 格内建造。收起支架后即可移动。`],
+  ["lift", "两架空载神鹰运输机可吊运巨像：选择运输机并点击己方巨像挂载，再长按目标位置将其放下。"]
 ];
 
 interface SquadEl {
@@ -131,7 +131,7 @@ export class CommandUi {
       if (!tab) continue;
       const notes = document.createElement("span");
       notes.className = "tnotes";
-      notes.innerHTML = `<span class="tidle" hidden>idle</span><span class="tctr" hidden>⚔</span>`;
+      notes.innerHTML = `<span class="tidle" hidden>待命</span><span class="tctr" hidden>⚔</span>`;
       tab.appendChild(notes);
       this.tabNotes.set(t, { idle: notes.firstElementChild as HTMLElement, ctr: notes.lastElementChild as HTMLElement });
     }
@@ -140,7 +140,7 @@ export class CommandUi {
   private makeSquad(i: number, parent: HTMLElement): SquadEl {
     const btn = document.createElement("button");
     btn.className = "sq empty";
-    btn.title = `Squad ${i + 1}: hold to save the selection, tap to select, double-tap to fly there (keys ${i + 1} / Ctrl+${i + 1})`;
+    btn.title = `小队 ${i + 1}：长按保存选中单位，点击选择，双击移动镜头（快捷键 ${i + 1} / Ctrl+${i + 1}）`;
     btn.innerHTML = `<span class="sqn">${i + 1}</span><img class="sqi" alt="" draggable="false" hidden /><span class="sqc"></span><span class="sqhp"><i></i></span><span class="sqarm"></span>`;
     parent.appendChild(btn);
     let timer = 0;

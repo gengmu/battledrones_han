@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Battle Drones Record Viewer</title>
+<title>战斗无人机 · 战斗记录查看器</title>
 <link rel="icon" href="./icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -241,81 +241,81 @@ button, select, input { font: inherit; color: inherit; }
 <body>
 <header class="top">
   <div class="brand">
-    <div class="label" id="eyebrow">Battle Drones</div>
-    <h1 id="title">Battle records</h1>
+    <div class="label" id="eyebrow">战斗无人机</div>
+    <h1 id="title">战斗记录</h1>
     <div class="matchup" id="matchup"></div>
   </div>
   <div class="top-right">
     <span id="result" class="result none" hidden></span>
     <form class="urlform" id="urlform">
-      <label class="sr" for="url">Link to a battle record</label>
-      <input id="url" type="text" inputmode="url" placeholder="Link to a record, or a Gist" spellcheck="false" autocomplete="off">
-      <button class="btn" type="submit">Load</button>
+      <label class="sr" for="url">战斗记录链接</label>
+      <input id="url" type="text" inputmode="url" placeholder="粘贴记录链接或 Gist 地址" spellcheck="false" autocomplete="off">
+      <button class="btn" type="submit">加载</button>
     </form>
-    <label class="btn" for="file">Open record…<input id="file" class="sr" type="file" accept=".json,application/json"></label>
+    <label class="btn" for="file">打开记录…<input id="file" class="sr" type="file" accept=".json,application/json"></label>
   </div>
   <div class="meta" id="meta"></div>
 </header>
 <div id="msg" class="msg" role="status" hidden></div>
 
 <section class="welcome" id="welcome" hidden>
-  <p>Read an agent battle round by round: each commander's orders, notes and radio lines, on a map of where things were sent, beside the raw JSON. A battle record is the <code>.json</code> file an agent battle writes to <code>battles/</code>.</p>
-  <p>Open one from your computer, drop it on the page or paste it. Or load one by its link: any URL whose server allows other sites to read it (CORS), a file on GitHub, or a Gist. The link goes in the address bar as <code>?replay=</code>, so you can bookmark it or pass it on.</p>
-  <div class="label">The showcase battles</div>
+  <p>逐回合查看 AI 对战：包括每位指挥官的命令、备注和无线电消息，并在地图上标出命令目标，同时显示原始 JSON。战斗记录是 AI 对战写入 <code>battles/</code> 目录的 <code>.json</code> 文件。</p>
+  <p>可以打开本地文件、将文件拖到页面，或直接粘贴内容；也可以加载允许跨域读取的链接、GitHub 文件或 Gist。记录链接会写入地址栏的 <code>?replay=</code> 参数，可收藏或分享。</p>
+  <div class="label">示例战斗</div>
   <ul class="battles">
-    <li><a class="open" href="?replay=battles/showcase/2026-10-11-riverlands-42-gpt-6-luna-vs-gpt-6-luna.json">GPT-6 Luna vs GPT-6 Luna</a><span class="how">Riverlands · Industry vs Industry · blue wins at 4:31</span><a class="game" href="./?replay=battles/showcase/2026-10-11-riverlands-42-gpt-6-luna-vs-gpt-6-luna.json">▶ Watch it in the game</a></li>
-    <li><a class="open" href="?replay=battles/showcase/2026-10-11-dune-sea-7-gpt-6-luna-vs-gpt-6-luna.json">GPT-6 Luna vs GPT-6 Luna</a><span class="how">Dune Sea · Blitz vs Industry · blue wins at 7:52 (6:23 as played)</span><a class="game" href="./?replay=battles/showcase/2026-10-11-dune-sea-7-gpt-6-luna-vs-gpt-6-luna.json">▶ Watch it in the game</a></li>
-    <li><a class="open" href="?replay=battles/showcase/2026-10-11-riverlands-42-gpt-6-luna-vs-gpt-6-astra.json">GPT-6 Luna vs GPT-6 Astra</a><span class="how">Riverlands · Industry vs Industry · red wins at 7:50 (4:45 as played)</span><a class="game" href="./?replay=battles/showcase/2026-10-11-riverlands-42-gpt-6-luna-vs-gpt-6-astra.json">▶ Watch it in the game</a></li>
-    <li><a class="open" href="?replay=battles/showcase/2026-10-11-archipelago-42-gpt-5.6-sol-vs-gpt-6.1-sol.json">GPT-5.6 Sol vs GPT-6.1 Sol</a><span class="how">Archipelago · Air Wing vs Air Wing · red wins at 11:45</span><a class="game" href="./?replay=battles/showcase/2026-10-11-archipelago-42-gpt-5.6-sol-vs-gpt-6.1-sol.json">▶ Watch it in the game</a></li>
+    <li><a class="open" href="?replay=battles/showcase/2026-10-11-riverlands-42-gpt-6-luna-vs-gpt-6-luna.json">GPT-6 Luna 对 GPT-6 Luna</a><span class="how">河川平原 · 工业对工业 · 蓝方 4:31 获胜</span><a class="game" href="./?replay=battles/showcase/2026-10-11-riverlands-42-gpt-6-luna-vs-gpt-6-luna.json">▶ 在游戏中观看</a></li>
+    <li><a class="open" href="?replay=battles/showcase/2026-10-11-dune-sea-7-gpt-6-luna-vs-gpt-6-luna.json">GPT-6 Luna 对 GPT-6 Luna</a><span class="how">沙丘之海 · 闪击对工业 · 蓝方 7:52 获胜（实际比赛 6:23）</span><a class="game" href="./?replay=battles/showcase/2026-10-11-dune-sea-7-gpt-6-luna-vs-gpt-6-luna.json">▶ 在游戏中观看</a></li>
+    <li><a class="open" href="?replay=battles/showcase/2026-10-11-riverlands-42-gpt-6-luna-vs-gpt-6-astra.json">GPT-6 Luna 对 GPT-6 Astra</a><span class="how">河川平原 · 工业对工业 · 红方 7:50 获胜（实际比赛 4:45）</span><a class="game" href="./?replay=battles/showcase/2026-10-11-riverlands-42-gpt-6-luna-vs-gpt-6-astra.json">▶ 在游戏中观看</a></li>
+    <li><a class="open" href="?replay=battles/showcase/2026-10-11-archipelago-42-gpt-5.6-sol-vs-gpt-6.1-sol.json">GPT-5.6 Sol 对 GPT-6.1 Sol</a><span class="how">群岛 · 空中联队对空中联队 · 红方 11:45 获胜</span><a class="game" href="./?replay=battles/showcase/2026-10-11-archipelago-42-gpt-5.6-sol-vs-gpt-6.1-sol.json">▶ 在游戏中观看</a></li>
   </ul>
 </section>
 
 <main class="app" hidden>
-  <section class="col field" aria-label="Battlefield">
-    <div class="colhead"><span class="label">Battlefield · true map coordinates</span></div>
+  <section class="col field" aria-label="战场">
+    <div class="colhead"><span class="label">战场 · 实际地图坐标</span></div>
     <div class="mapwrap"><svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of orders this round"></svg></div>
     <div class="legend" aria-label="Map legend">
-      <span><svg viewBox="0 0 16 12"><circle class="lg-fill" cx="8" cy="6" r="4"/></svg>unit's latest destination</span>
-      <span><svg viewBox="0 0 16 12"><line class="lg-line" x1="1" y1="6" x2="15" y2="6"/></svg>move this round</span>
-      <span><svg viewBox="0 0 16 12"><line class="lg-line" x1="1" y1="6" x2="15" y2="6" stroke-dasharray="3 2"/></svg>attack-move</span>
-      <span><svg viewBox="0 0 16 12"><circle class="lg-stroke" cx="8" cy="6" r="4.5"/></svg>attacking</span>
-      <span><svg viewBox="0 0 16 12"><rect class="lg-stroke" x="3" y="1.5" width="10" height="9"/></svg>building placed</span>
-      <span><svg viewBox="0 0 16 12"><path class="lg-fill" d="M4 11V1l9 3-8 3z"/></svg>rally point</span>
-      <span><svg viewBox="0 0 16 12"><path class="lg-stroke" d="M8 1l5 5-5 5-5-5z"/></svg>harvest site</span>
-      <span><svg viewBox="0 0 16 12"><circle class="lg-stroke" cx="8" cy="6" r="5" stroke-dasharray="2 1.5"/></svg>calldown</span>
+      <span><svg viewBox="0 0 16 12"><circle class="lg-fill" cx="8" cy="6" r="4"/></svg>单位最近目标</span>
+      <span><svg viewBox="0 0 16 12"><line class="lg-line" x1="1" y1="6" x2="15" y2="6"/></svg>本回合移动</span>
+      <span><svg viewBox="0 0 16 12"><line class="lg-line" x1="1" y1="6" x2="15" y2="6" stroke-dasharray="3 2"/></svg>攻击移动</span>
+      <span><svg viewBox="0 0 16 12"><circle class="lg-stroke" cx="8" cy="6" r="4.5"/></svg>正在攻击</span>
+      <span><svg viewBox="0 0 16 12"><rect class="lg-stroke" x="3" y="1.5" width="10" height="9"/></svg>建筑放置位置</span>
+      <span><svg viewBox="0 0 16 12"><path class="lg-fill" d="M4 11V1l9 3-8 3z"/></svg>集结点</span>
+      <span><svg viewBox="0 0 16 12"><path class="lg-stroke" d="M8 1l5 5-5 5-5-5z"/></svg>采集地点</span>
+      <span><svg viewBox="0 0 16 12"><circle class="lg-stroke" cx="8" cy="6" r="5" stroke-dasharray="2 1.5"/></svg>指挥官技能</span>
     </div>
-    <p class="caveat">The record stores orders, not unit positions, so markers show where things were sent. Hover a marker, a coordinate or a <span class="mono">#id</span> in the notes to find it on the map.</p>
+    <p class="caveat">记录保存的是命令而非单位实时位置，因此标记显示命令下达的位置。将鼠标悬停在地图标记、坐标或备注中的 <span class="mono">#id</span> 上，可定位对应内容。</p>
     <div class="timeline">
-      <div class="strip" id="strip" role="slider" tabindex="0" aria-label="Round" aria-valuemin="0"><svg id="stripsvg" preserveAspectRatio="none"></svg></div>
+      <div class="strip" id="strip" role="slider" tabindex="0" aria-label="回合" aria-valuemin="0"><svg id="stripsvg" preserveAspectRatio="none"></svg></div>
       <div class="ruler mono" id="ruler"></div>
       <div class="controls">
-        <button class="ctl" id="first" aria-label="First round"><svg viewBox="0 0 14 14"><path d="M2 1h2v12H2zM13 1v12L5 7z"/></svg></button>
-        <button class="ctl" id="prev" aria-label="Previous round"><svg viewBox="0 0 14 14"><path d="M11 1v12L3 7z"/></svg></button>
-        <button class="ctl play" id="play" aria-label="Play"><svg viewBox="0 0 14 14" id="playicon"><path d="M3 1v12l10-6z"/></svg></button>
-        <button class="ctl" id="next" aria-label="Next round"><svg viewBox="0 0 14 14"><path d="M3 1v12l8-6z"/></svg></button>
-        <button class="ctl" id="last" aria-label="Last round"><svg viewBox="0 0 14 14"><path d="M10 1h2v12h-2zM1 1v12l8-6z"/></svg></button>
-        <label class="sr" for="speed">Playback speed</label>
+        <button class="ctl" id="first" aria-label="第一回合"><svg viewBox="0 0 14 14"><path d="M2 1h2v12H2zM13 1v12L5 7z"/></svg></button>
+        <button class="ctl" id="prev" aria-label="上一回合"><svg viewBox="0 0 14 14"><path d="M11 1v12L3 7z"/></svg></button>
+        <button class="ctl play" id="play" aria-label="播放"><svg viewBox="0 0 14 14" id="playicon"><path d="M3 1v12l10-6z"/></svg></button>
+        <button class="ctl" id="next" aria-label="下一回合"><svg viewBox="0 0 14 14"><path d="M3 1v12l8-6z"/></svg></button>
+        <button class="ctl" id="last" aria-label="最后一回合"><svg viewBox="0 0 14 14"><path d="M10 1h2v12h-2zM1 1v12l8-6z"/></svg></button>
+        <label class="sr" for="speed">播放速度</label>
         <select id="speed"><option value="1600">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option><option value="200">4×</option></select>
         <div class="where" id="where"></div>
       </div>
     </div>
     <div>
-      <div class="colhead"><span class="label" id="totlabel">So far</span></div>
+      <div class="colhead"><span class="label" id="totlabel">截至当前</span></div>
       <div class="totwrap"><table class="totals" id="totals"></table></div>
     </div>
   </section>
 
-  <section class="col detail" aria-label="Round detail" id="detail"></section>
+  <section class="col detail" aria-label="回合详情" id="detail"></section>
 
-  <section class="col json" aria-label="Raw JSON">
+  <section class="col json" aria-label="原始 JSON">
     <div class="colhead">
-      <span class="label">Raw JSON</span>
+      <span class="label">原始 JSON</span>
       <div class="jsontools">
-        <div class="seg-ctl" role="group" aria-label="JSON scope">
-          <button id="jmRound" aria-pressed="true">This round</button>
-          <button id="jmFile" aria-pressed="false">Whole file</button>
+        <div class="seg-ctl" role="group" aria-label="JSON 显示范围">
+          <button id="jmRound" aria-pressed="true">本回合</button>
+          <button id="jmFile" aria-pressed="false">完整文件</button>
         </div>
-        <button class="btn" id="copy">Copy</button>
+        <button class="btn" id="copy">复制</button>
       </div>
     </div>
     <p class="jnote" id="jnote"></p>
@@ -323,7 +323,7 @@ button, select, input { font: inherit; color: inherit; }
   </section>
 </main>
 <div class="tip" id="tip" hidden></div>
-<div class="drop" id="drop" hidden>Drop a battle record</div>
+  <div class="drop" id="drop" hidden>将战斗记录拖到此处</div>
 
 <script>
 (() => {
@@ -651,33 +651,35 @@ function renderHeader() {
   const d = M.d, end = M.end;
   const mapName = String(d.map || "unknown map").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   const player = (s) => String(((d.seats || {})[s] || {}).player || "?").replace(/^(openai|anthropic|llm):/, "");
-  document.title = `${M.sides.map(player).join(" vs ")} · ${mapName} · Battle Drones Record Viewer`;
-  $("#eyebrow").innerHTML = `<a href="?">Battle records</a> · v${esc(d.v ?? "?")}${Array.isArray(d.mutators) && d.mutators.length ? " · " + esc(d.mutators.join(", ")) : ""}`;
-  $("#title").innerHTML = `${esc(mapName)}<small>seed ${esc(d.seed ?? "?")}</small>`;
+  document.title = `${M.sides.map(player).join(" 对 ")} · ${mapName} · 战斗记录查看器`;
+  $("#eyebrow").innerHTML = `<a href="?">战斗记录</a> · 版本 v${esc(d.v ?? "?")}${Array.isArray(d.mutators) && d.mutators.length ? " · " + esc(d.mutators.join("、")) : ""}`;
+  $("#title").innerHTML = `${esc(mapName)}<small>种子 ${esc(d.seed ?? "?")}</small>`;
   $("#matchup").innerHTML = M.sides.map((s) => {
     const seat = (d.seats || {})[s] || {};
-    return `<span class="fac ${s}"><b>${cap(s)}</b><span class="mono">${esc(seat.player || "?")}</span>${d.openers && d.openers[s] ? `<span class="op">${esc(d.openers[s])}</span>` : ""}</span>`;
-  }).join('<span class="vs">vs</span>');
+    return `<span class="fac ${s}"><b>${sideZh(s)}</b><span class="mono">${esc(seat.player || "?")}</span>${d.openers && d.openers[s] ? `<span class="op">${esc(d.openers[s])}</span>` : ""}</span>`;
+  }).join('<span class="vs">对</span>');
   const res = $("#result");
   res.hidden = false;
   if (end) {
-    const why = { hq: "HQ destroyed", time: "on time", aborted: "aborted" }[end.reason] || end.reason;
+    const why = { hq: "指挥部被摧毁", time: "按时完成", aborted: "已中止" }[end.reason] || end.reason;
     res.className = "result " + (end.winner || "none");
-    res.textContent = end.winner ? `${cap(end.winner)} wins · ${why} · ${fmtT(end.tick)}` : `No winner · ${why} · ${fmtT(end.tick)}`;
-  } else { res.className = "result none"; res.textContent = `In progress · tick ${d.tick ?? "?"}`; }
+    res.textContent = end.winner ? `${sideZh(end.winner)}获胜 · ${why} · ${fmtT(end.tick)}` : `平局 · ${why} · ${fmtT(end.tick)}`;
+  } else { res.className = "result none"; res.textContent = `进行中 · 时刻 ${d.tick ?? "?"}`; }
   const u = d.usage || {};
   const parts = [];
-  if (d.created) parts.push(`<span>created <b>${esc(new Date(d.created).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }))}</b></span>`);
-  if (d.commit) parts.push(`<span>commit <b class="mono">${esc(String(d.commit).slice(0, 10))}</b></span>`);
-  if (d.sim) parts.push(`<span>sim <b class="mono">${esc(d.sim)}</b></span>`);
-  if (d.version) parts.push(`<span>replays on <b class="mono">${esc(d.version)}</b></span>`);
-  parts.push(`<span><b class="mono">${(end ? end.tick : num(d.tick)).toLocaleString()}</b> of ${num(d.maxTicks).toLocaleString()} ticks · <b class="mono">${M.per}</b> per round</span>`);
-  parts.push(`<span>map <b class="mono">${M.frame.W}×${M.frame.H}</b></span>`);
+  if (d.created) parts.push(`<span>创建于 <b>${esc(new Date(d.created).toLocaleString("zh-CN", { dateStyle: "medium", timeStyle: "short" }))}</b></span>`);
+  if (d.commit) parts.push(`<span>提交 <b class="mono">${esc(String(d.commit).slice(0, 10))}</b></span>`);
+  if (d.sim) parts.push(`<span>模拟器 <b class="mono">${esc(d.sim)}</b></span>`);
+  if (d.version) parts.push(`<span>可在版本 <b class="mono">${esc(d.version)}</b> 中回放</span>`);
+  parts.push(`<span><b class="mono">${(end ? end.tick : num(d.tick)).toLocaleString()}</b> / ${num(d.maxTicks).toLocaleString()} 时刻 · 每回合 <b class="mono">${M.per}</b> 时刻</span>`);
+  parts.push(`<span>地图 <b class="mono">${M.frame.W}×${M.frame.H}</b></span>`);
   const played = asPlayed();
-  if (played) parts.push(`<span>as played: <b>${esc(played)}</b> (re-simulated on newer game code)</span>`);
-  M.sides.forEach((s) => { if (u[s]) parts.push(`<span>${cap(s)} tokens <b class="mono">${k(u[s].input)}</b> in (${k(u[s].cached)} cached) · <b class="mono">${k(u[s].output)}</b> out · ${esc(u[s].toolCalls ?? "?")} tool calls</span>`); });
+  if (played) parts.push(`<span>按实际对局：<b>${esc(played)}</b>（使用较新游戏版本重新模拟）</span>`);
+  M.sides.forEach((s) => { if (u[s]) parts.push(`<span>${sideZh(s)}令牌：输入 <b class="mono">${k(u[s].input)}</b>（缓存 ${k(u[s].cached)}）· 输出 <b class="mono">${k(u[s].output)}</b> · 工具调用 ${esc(u[s].toolCalls ?? "?")} 次</span>`); });
   $("#meta").innerHTML = parts.join("");
 }
+
+function sideZh(s) { return ({ blue: "蓝方", red: "红方", green: "绿方", purple: "紫方" })[s] || s; }
 
 function linkify(text, side) {
   let h = esc(text);
@@ -695,38 +697,38 @@ function renderDetail() {
   const r = M.rounds[cur], d = M.d, end = M.end;
   const next = M.rounds[cur + 1];
   const tEnd = next ? next.tick - 1 : (end ? end.tick : r.tick + M.per - 1);
-  let h = `<div class="colhead"><span class="label">Round dispatches</span></div>
-  <div class="roundhead"><h2>Round ${r.round}</h2><span class="sub mono">tick ${r.tick}${tEnd > r.tick ? "–" + tEnd : ""} · ${fmtT(r.tick)}</span></div>`;
+  let h = `<div class="colhead"><span class="label">回合命令记录</span></div>
+  <div class="roundhead"><h2>第 ${r.round} 回合</h2><span class="sub mono">时刻 ${r.tick}${tEnd > r.tick ? "–" + tEnd : ""} · ${fmtT(r.tick)}</span></div>`;
   if (cur === M.endRound && end) {
     // (a free-for-all's winner knocked out every rival)
-    const why = { hq: M.sides.length > 2 ? "is the last side standing" : "destroyed the enemy HQ", time: "won on time", aborted: "battle aborted" }[end.reason] || end.reason;
+    const why = { hq: M.sides.length > 2 ? "成为最后存活的一方" : "摧毁了敌方指挥部", time: "按时获胜", aborted: "战斗已中止" }[end.reason] || end.reason;
     const played = asPlayed();
-    h += `<div class="final ${end.winner || "none"}">${end.winner ? cap(end.winner) + " " + esc(why) : "No winner"} at tick ${end.tick} (${fmtT(end.tick)}).${played ? ` As played, ${esc(played.charAt(0).toLowerCase() + played.slice(1))}: this record was re-simulated on newer game code, and its last orders played on.` : ""}</div>`;
+    h += `<div class="final ${end.winner || "none"}">${end.winner ? sideZh(end.winner) + esc(why) : "没有胜者"}（时刻 ${end.tick}，${fmtT(end.tick)}）。${played ? `按实际对局，${esc(played)}：此记录由较新游戏版本重新模拟，最后命令也已执行。` : ""}</div>`;
   }
   M.sides.forEach((s) => {
     const idxs = r.entries[s] || [];
     const seat = (d.seats || {})[s] || {};
     const turnsHere = r.turns.filter((i) => M.turns[i][1] === s).map((i) => M.turns[i]);
     if (!idxs.length) {
-      h += `<article class="side ${s}" data-side="${s}"><header><b>${cap(s)}</b><span class="who">${esc(seat.player || "")}</span></header><p class="empty">No log entry for this round.</p>${cmdLine(turnsHere, r)}</article>`;
+      h += `<article class="side ${s}" data-side="${s}"><header><b>${sideZh(s)}</b><span class="who">${esc(seat.player || "")}</span></header><p class="empty">本回合没有日志。</p>${cmdLine(turnsHere, r)}</article>`;
       return;
     }
     idxs.forEach((li) => {
       const e = M.log[li];
       const u = e.usage;
       h += `<article class="side ${s}" data-side="${s}" data-log="${li}">
-        <header><b>${cap(s)}</b><span class="who">${esc(seat.player || "")}</span>
-        <span class="usage mono">${esc(e.ended || "")}${u ? ` · ${k(u.input)} in · ${k(u.output)} out · ${num(u.toolCalls)} calls` : ""}</span></header>
+        <header><b>${sideZh(s)}</b><span class="who">${esc(seat.player || "")}</span>
+        <span class="usage mono">${esc(e.ended || "")}${u ? ` · 输入 ${k(u.input)} · 输出 ${k(u.output)} · 调用 ${num(u.toolCalls)} 次` : ""}</span></header>
         ${e.radio ? `<blockquote class="radio">“${esc(e.radio)}”</blockquote>` : ""}
         ${e.notes ? `<p class="notes">${linkify(e.notes, s)}</p>` : ""}
-        ${(e.results || []).length ? `<ol class="results">${e.results.map((x, j) => resultRow(x, j, e, s)).join("")}</ol>` : `<p class="empty">No orders this round.</p>`}
+        ${(e.results || []).length ? `<ol class="results">${e.results.map((x, j) => resultRow(x, j, e, s)).join("")}</ol>` : `<p class="empty">本回合没有命令。</p>`}
         ${cmdLine(turnsHere, r)}
-        ${M.frame.mirrored[s] ? `<p class="framenote">${cap(s)} writes coordinates in its own frame, rotated 180° from the map. Hover one to see where it lands.</p>` : ""}
+        ${M.frame.mirrored[s] ? `<p class="framenote">${sideZh(s)}使用自身坐标系，方向相对地图旋转了 180°。将鼠标悬停在坐标上可查看实际位置。</p>` : ""}
       </article>`;
     });
   });
   const radio = r.radio.map((i) => M.radio[i]).filter((x) => !(x[1] && r.entries[x[1]].some((li) => M.log[li].radio === x[2])));
-  if (radio.length) h += `<div><div class="label">Other radio this round</div>${radio.map((x) => `<p class="notes">${x[1] ? `<b style="color:var(--${x[1]})">${cap(x[1])}</b> ` : ""}<span class="mono">t${x[0]}</span> “${esc(x[2])}”</p>`).join("")}</div>`;
+  if (radio.length) h += `<div><div class="label">本回合其他无线电消息</div>${radio.map((x) => `<p class="notes">${x[1] ? `<b style="color:var(--${x[1]})">${sideZh(x[1])}</b> ` : ""}<span class="mono">t${x[0]}</span> “${esc(x[2])}”</p>`).join("")}</div>`;
   $("#detail").innerHTML = h;
 }
 function resultRow(x, j, e, s) {
@@ -737,24 +739,24 @@ function resultRow(x, j, e, s) {
   return `<li><span class="n">${n}</span>${st ? `<span class="st ${st}">${st}</span>` : `<span></span>`}<span class="txt">${verb ? `<span class="verb">${esc(verb)}</span> ` : ""}${linkify(txt, s)}</span></li>`;
 }
 function cmdLine(turnsHere, r) {
-  if (!turnsHere.length) return `<p class="cmdline">No commands reached the battlefield.</p>`;
-  const bits = turnsHere.map((t) => `${t[2].length} at tick ${t[0]}`);
+  if (!turnsHere.length) return `<p class="cmdline">本回合没有命令抵达战场。</p>`;
+  const bits = turnsHere.map((t) => `${t[2].length} 条，时刻 ${t[0]}`);
   const types = {}; turnsHere.forEach((t) => t[2].forEach((c) => (types[c.type] = (types[c.type] || 0) + 1)));
-  return `<p class="cmdline">Commands executed: ${bits.join(", ")} — ${Object.entries(types).map(([a, b]) => `${esc(a)}${b > 1 ? " ×" + b : ""}`).join(", ")}</p>`;
+  return `<p class="cmdline">命令执行：${bits.join("；")} · ${Object.entries(types).map(([a, b]) => `${esc(a)}${b > 1 ? " ×" + b : ""}`).join("、")}</p>`;
 }
 
 function renderTotals(st) {
   const r = M.rounds[cur];
-  $("#totlabel").textContent = `So far · through round ${r.round}`;
-  const chips = (o) => { const e = Object.entries(o).sort((a, b) => b[1] - a[1]); return e.length ? `<div class="chips">${e.map(([a, b]) => `<span class="chip">${esc(a)} <i>×${b}</i></span>`).join("")}</div>` : `<span class="empty">none</span>`; };
+  $("#totlabel").textContent = `截至第 ${r.round} 回合`;
+  const chips = (o) => { const e = Object.entries(o).sort((a, b) => b[1] - a[1]); return e.length ? `<div class="chips">${e.map(([a, b]) => `<span class="chip">${esc(a)} <i>×${b}</i></span>`).join("")}</div>` : `<span class="empty">无</span>`; };
   const row = (label, f) => `<tr><th scope="row">${label}</th>${M.sides.map((s) => `<td>${f(st.stats[s] || blankStats(), s)}</td>`).join("")}</tr>`;
   $("#totals").classList.toggle("multi", M.sides.length > 2);
   $("#totals").innerHTML = `<thead><tr><th></th>${M.sides.map((s) => `<th class="${s}">${cap(s)}</th>`).join("")}</tr></thead><tbody>
-    ${row("Commands", (x) => `<span class="mono">${x.cmds}</span>`)}
-    ${row("Orders refused", (x) => `<span class="mono">${x.refused}</span>`)}
-    ${row("Units queued", (x) => chips(x.units))}
-    ${row("Buildings placed", (x) => chips(x.buildings))}
-    ${row("Calldowns", (x) => chips(x.calldowns))}
+    ${row("命令数", (x) => `<span class="mono">${x.cmds}</span>`)}
+    ${row("被拒绝的命令", (x) => `<span class="mono">${x.refused}</span>`)}
+    ${row("排队单位", (x) => chips(x.units))}
+    ${row("放置建筑", (x) => chips(x.buildings))}
+    ${row("指挥官技能", (x) => chips(x.calldowns))}
   </tbody>`;
 }
 
@@ -809,12 +811,12 @@ function renderJson(scroll) {
   if (jsonMode === "round") {
     const blocks = [];
     M.sides.forEach((s) => (r.entries[s] || []).forEach((i) => blocks.push({ path: `log[${i}]`, tag: `${s} · round ${M.log[i].round}`, side: s, v: M.log[i] })));
-    r.turns.forEach((i) => blocks.push({ path: `turns[${i}]`, tag: `${M.turns[i][1]} · tick ${M.turns[i][0]}`, side: M.turns[i][1], v: M.turns[i] }));
+    r.turns.forEach((i) => blocks.push({ path: `turns[${i}]`, tag: `${sideZh(M.turns[i][1])} · 时刻 ${M.turns[i][0]}`, side: M.turns[i][1], v: M.turns[i] }));
     r.radio.forEach((i) => blocks.push({ path: `radio[${i}]`, tag: M.radio[i][1] || "radio", side: M.radio[i][1], v: d.radio[i] }));
-    r.hashes.forEach((i) => blocks.push({ path: `hashes[${i}]`, tag: "world hash", v: d.hashes[i] }));
-    if (cur === M.endRound && M.end) blocks.push({ path: "end", tag: "result", v: d.end });
-    $("#jnote").textContent = `${blocks.length} entries from the file that belong to round ${r.round}, exactly as recorded. Switch to the whole file to see them in place.`;
-    box.innerHTML = blocks.map((b) => `<div class="jblock ${b.side || ""}" ${b.side ? `data-side="${b.side}"` : ""}><div class="path"><b>${esc(b.path)}</b><span class="tag">${esc(b.tag)}</span></div><pre>${hl(pretty(b.v))}</pre></div>`).join("") || `<p class="jnote" style="padding:12px">Nothing in the file for this round.</p>`;
+    r.hashes.forEach((i) => blocks.push({ path: `hashes[${i}]`, tag: "世界状态校验", v: d.hashes[i] }));
+    if (cur === M.endRound && M.end) blocks.push({ path: "end", tag: "比赛结果", v: d.end });
+    $("#jnote").textContent = `本回合包含 ${blocks.length} 条记录，内容与文件完全一致。切换至完整文件可查看原始位置。`;
+    box.innerHTML = blocks.map((b) => `<div class="jblock ${b.side || ""}" ${b.side ? `data-side="${b.side}"` : ""}><div class="path"><b>${esc(b.path)}</b><span class="tag">${esc(b.tag)}</span></div><pre>${hl(pretty(b.v))}</pre></div>`).join("") || `<p class="jnote" style="padding:12px">本回合没有记录。</p>`;
     box.scrollTop = 0;
   } else {
     if (!box.dataset.file) {
@@ -824,7 +826,7 @@ function renderJson(scroll) {
     const els = box.children;
     let first = null, firstLog = null;
     fileLines.forEach((l, i) => { const hit = l.ri === cur; els[i].classList.toggle("hit", hit); if (hit && first === null) first = i; if (hit && firstLog === null && l.path && l.path.startsWith("log")) firstLog = i; });
-    $("#jnote").textContent = `The whole file, pretty-printed. Highlighted lines belong to round ${r.round}; click any line to jump to its round.`;
+    $("#jnote").textContent = `当前显示完整格式化文件；高亮行为第 ${r.round} 回合的记录。点击任意行可跳转至对应回合。`;
     const target = firstLog ?? first;
     if (scroll && target !== null) box.scrollTop = els[target].offsetTop - 24;
   }
@@ -843,14 +845,14 @@ function go(i, opts) {
   const r = M.rounds[cur];
   const cr = $("#scur"); if (cr) cr.setAttribute("x", cur);
   $("#strip").setAttribute("aria-valuenow", cur);
-  $("#strip").setAttribute("aria-valuetext", `Round ${r.round}, tick ${r.tick}`);
-  $("#where").innerHTML = `<b>Round ${r.round}</b> <span class="mono">/ ${M.rounds[M.rounds.length - 1].round}</span><br><span class="mono">tick ${r.tick} · ${fmtT(r.tick)}</span>`;
+  $("#strip").setAttribute("aria-valuetext", `第 ${r.round} 回合，时刻 ${r.tick}`);
+  $("#where").innerHTML = `<b>第 ${r.round} 回合</b> <span class="mono">/ ${M.rounds[M.rounds.length - 1].round}</span><br><span class="mono">时刻 ${r.tick} · ${fmtT(r.tick)}</span>`;
   try { history.replaceState(null, "", "#r" + r.round); } catch (e) {}
 }
 function setPlaying(on) {
   clearInterval(timer); timer = null;
   $("#playicon").innerHTML = on ? '<path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/>' : '<path d="M3 1v12l10-6z"/>';
-  $("#play").setAttribute("aria-label", on ? "Pause" : "Play");
+  $("#play").setAttribute("aria-label", on ? "暂停" : "播放");
   if (!on) return;
   if (cur >= M.rounds.length - 1) go(0);
   timer = setInterval(() => { if (cur >= M.rounds.length - 1) return setPlaying(false); go(cur + 1); }, +$("#speed").value);
@@ -859,8 +861,8 @@ function setPlaying(on) {
 // quiet: the record the page opened with (a ?replay= link), which starts on the round in its #r<n>, or the first one with orders
 function load(text, quiet) {
   let d;
-  try { d = JSON.parse(text); } catch (e) { return fail(/^\s*</.test(text) ? "That's a web page, not a battle record (a .json file)" : "That isn't valid JSON: " + e.message); }
-  if (!d || typeof d !== "object" || (!Array.isArray(d.turns) && !Array.isArray(d.log))) return fail("That JSON doesn't look like a battle record. It needs a \"turns\" or \"log\" array.");
+  try { d = JSON.parse(text); } catch (e) { return fail(/^\s*</.test(text) ? "这看起来是网页，不是战斗记录（.json 文件）。" : "JSON 格式无效：" + e.message); }
+  if (!d || typeof d !== "object" || (!Array.isArray(d.turns) && !Array.isArray(d.log))) return fail("这不是有效的战斗记录 JSON，缺少“turns”或“log”数组。");
   setPlaying(false);
   const was = [RAW, D, M];
   try {
@@ -899,9 +901,9 @@ $("#jmFile").onclick = () => { jsonMode = "file"; renderJson(true); };
 $("#copy").onclick = async () => {
   const text = jsonMode === "file" ? RAW : [...$("#jsonbox").querySelectorAll(".jblock")].map((b) => "// " + b.querySelector(".path b").textContent + "\n" + b.querySelector("pre").textContent).join("\n\n");
   const btn = $("#copy");
-  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
-  catch (e) { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($("#jsonbox")); sel.removeAllRanges(); sel.addRange(rg); btn.textContent = "Selected"; }
-  setTimeout(() => (btn.textContent = "Copy"), 1400);
+  try { await navigator.clipboard.writeText(text); btn.textContent = "已复制"; }
+  catch (e) { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($("#jsonbox")); sel.removeAllRanges(); sel.addRange(rg); btn.textContent = "已选中"; }
+  setTimeout(() => (btn.textContent = "复制"), 1400);
 };
 $("#jsonbox").addEventListener("click", (e) => {
   const l = e.target.closest(".jl"); if (!l || getSelection().toString()) return;

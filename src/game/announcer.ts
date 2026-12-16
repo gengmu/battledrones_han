@@ -18,6 +18,7 @@ import type { Faction, FxEvent, World } from "../sim/types";
 import { onAnnounce, announce, type Announcement, type AnnounceTone } from "./announce";
 import { sfx } from "./audio";
 import { BattleCallouts, RadioQueue, isEndLine, speakable, type RadioCueKey, type RadioLine } from "./callouts";
+import { zhCn } from "../ui/zh-cn";
 
 /** Speech voice settings. */
 export const SPEECH = {
@@ -34,6 +35,8 @@ export const SPEECH = {
 
 /** Rough spoken length of a line, seconds (for the music duck and the busy timeout). */
 export function lineSeconds(text: string, rate: number = SPEECH.rate): number {
+  const cjk = text.match(/[\u3400-\u9fff]/g)?.length ?? 0;
+  if (cjk > 0) return 0.35 + (cjk / 5.5) / rate;
   const words = text.split(/\s+/).filter(Boolean).length;
   return 0.35 + (words * 0.34) / rate;
 }
@@ -76,18 +79,16 @@ class Speech {
       window.addEventListener(ev, prime, { capture: true, passive: true });
   }
 
-  /** Choose a voice: English, preferably on-device and male-sounding (a low commander). */
+  /** Prefer an on-device Chinese voice; fall back to the browser's default voice. */
   private pick(): void {
     const all = this.synth?.getVoices() ?? [];
     if (all.length === 0) return;
-    const en = all.filter((v) => /^en([-_]|$)/i.test(v.lang));
-    const pool = en.length ? en : all;
+    const zh = all.filter((v) => /^zh([-_]|$)/i.test(v.lang));
     const score = (v: SpeechSynthesisVoice) =>
       (v.localService ? 2 : 0) +
-      (/male|daniel|alex|fred|david|george|guy|mark|ryan|arthur|james|thomas|rishi|oliver/i.test(v.name) && !/female/i.test(v.name) ? 3 : 0) +
-      (/en[-_](gb|us)/i.test(v.lang) ? 1 : 0) +
+      (/zh[-_]cn/i.test(v.lang) ? 3 : 0) +
       (v.default ? 0.5 : 0);
-    this.voice = [...pool].sort((a, b) => score(b) - score(a))[0] ?? null;
+    this.voice = [...zh].sort((a, b) => score(b) - score(a))[0] ?? null;
     this.state = "ok";
   }
 
@@ -107,7 +108,7 @@ class Speech {
     try {
       const u = new SpeechSynthesisUtterance(text);
       if (this.voice) u.voice = this.voice;
-      u.lang = this.voice?.lang ?? "en-US";
+      u.lang = this.voice?.lang ?? "zh-CN";
       // hype lines are a touch slower and lower, warnings a touch quicker
       u.rate = tone === "epic" ? SPEECH.rate * 0.94 : tone === "bad" ? SPEECH.rate * 1.04 : SPEECH.rate;
       u.pitch = tone === "epic" ? SPEECH.pitch * 0.9 : SPEECH.pitch;
@@ -257,7 +258,7 @@ export function radioCheck(): void {
   const fallback = () => code("info", 2);
   // link mode (a sound duel) speaks no words: the code stands in
   if (sfx.settings.speech && !sfx.linkMode && speech.usable) {
-    if (!speech.speak("Radio check", "info", () => squelch(false), fallback)) fallback();
+    if (!speech.speak(zhCn("Radio check"), "info", () => squelch(false), fallback)) fallback();
   } else fallback();
 }
 
@@ -364,6 +365,7 @@ export class Announcer {
   }
 
   private deliver(line: RadioLine): void {
+    line = { ...line, text: zhCn(line.text) };
     if (line.caption) this.h.caption(line);
     const voiceOn = sfx.enabled("voice") && !!sfx.engine;
     let how: RadioLogEntry["how"] = "silent";

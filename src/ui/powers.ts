@@ -55,10 +55,10 @@ const COLOR: Record<PowerKind, string> = {
 };
 
 const ABOUT: Record<PowerKind, string> = {
-  barrage: `Barrage: 3 shells land in the circle ${POWERS.barrage.telegraph} s after you call it. Hits ground units and buildings. ${POWERS.barrage.cost} charge, ${POWERS.barrage.cooldown} s cooldown.`,
-  emp: `EMP: enemy units and buildings in the circle freeze for ${POWERS.emp.stun} s (no moving, shooting or production). ${POWERS.emp.cost} charge, ${POWERS.emp.cooldown} s cooldown.`,
-  droppod: `Drop Pod: 2 Stingers + a Flak Crawler land where you can see (2 Lancers + Flak with a Tech Lab). ${POWERS.droppod.cost} charge, ${POWERS.droppod.cooldown} s cooldown.`,
-  hammer: `Sky Hammer: an orbital strike after a ${POWERS.hammer.telegraph} s warning. Wrecks units; buildings lose ${POWERS.hammer.buildingDamage} HP. Online at ${POWERS.hammer.unlock / 60}:00, then every ${POWERS.hammer.cooldown / 60} min.`
+  barrage: `炮火打击：呼叫 ${POWERS.barrage.telegraph} 秒后，3 发炮弹落入目标圈，对地面单位和建筑造成伤害。消耗 ${POWERS.barrage.cost} 点能量，冷却 ${POWERS.barrage.cooldown} 秒。`,
+  emp: `电磁脉冲：目标圈内的敌方单位和建筑被冻结 ${POWERS.emp.stun} 秒，期间无法移动、攻击或生产。消耗 ${POWERS.emp.cost} 点能量，冷却 ${POWERS.emp.cooldown} 秒。`,
+  droppod: `空降舱：在己方视野内投放 2 辆毒刺坦克和 1 辆防空履带车（拥有科技实验室时改为 2 辆枪骑兵和 1 辆防空履带车）。消耗 ${POWERS.droppod.cost} 点能量，冷却 ${POWERS.droppod.cooldown} 秒。`,
+  hammer: `天锤轨道打击：警告 ${POWERS.hammer.telegraph} 秒后发动轨道打击，可摧毁单位并对建筑造成 ${POWERS.hammer.buildingDamage} 点伤害。${POWERS.hammer.unlock / 60}:00 解锁，此后每 ${POWERS.hammer.cooldown / 60} 分钟发动一次。`
 };
 
 /** Inline icons (24×24, currentColor): crisp at any DPR, no emoji fonts needed. */
@@ -88,7 +88,7 @@ export function createPowerPanel(api: PowerPanelApi): PowerPanel {
   const el = document.createElement("div");
   el.className = "powers";
   el.innerHTML = `
-    <div class="pw-meter" title="Command meter: fills over time, and from your losses (and kills)"><i>⚡</i><b>0</b></div>
+    <div class="pw-meter" title="指挥官能量：随时间增长，也会因部队损失和击杀而增加"><i>⚡</i><b>0</b></div>
     <div class="pw-grid">
       ${POWER_KINDS.map(
         (p) => `<button class="pw" data-p="${p}" aria-label="${POWER_NAMES[p]}" title="${POWER_NAMES[p]}" style="--c:${COLOR[p]}">
@@ -118,7 +118,10 @@ export function createPowerPanel(api: PowerPanelApi): PowerPanel {
     if (p !== "droppod") return ABOUT[p];
     const crew = podCrew(w, PLAYER);
     if (crew.join() === POWERS.droppod.units.join() || crew.join() === POWERS.droppod.techUnits.join()) return ABOUT[p];
-    return `Drop Pod: ${crewLabel(crew)} land where you can see. ${POWERS.droppod.cost} charge, ${POWERS.droppod.cooldown} s cooldown.`;
+    const crewNames = crewLabel(crew)
+      .replace(/\ba /g, "")
+      .replace(/s\b/g, "");
+    return `空降舱：在己方视野内投放 ${crewNames}。消耗 ${POWERS.droppod.cost} 点能量，冷却 ${POWERS.droppod.cooldown} 秒。`;
   };
 
   const arm = (p: PowerKind | null) => {
